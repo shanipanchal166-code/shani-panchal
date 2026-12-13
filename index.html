@@ -3,127 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SHANI PANCHAL</title>
-<meta name="description" content="SHANI PANCHAL · Next India: राजस्थान से दुनिया तक, 365 दिन का सफर">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<title>SD CLOSE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Mukta:wght@400;600&display=swap">
 <style>
-:root{--bg:#f5f7ff;--card:#fff;--fg:#171a3a;--muted:#545876;--blue:#2536a8;--on-blue:#fff;--gold:#ffb100;--pink:#d61f6b;--line:#d8dcf0;
---display:'Baloo 2',system-ui,sans-serif;--body:'Mukta',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1026;--card:#181b3a;--fg:#eef0ff;--muted:#a9add0;--blue:#1d2a85;--pink:#ff5c9d;--line:#2d3160;color-scheme:dark}}
+:root{--bg:#00050e;--card:#071338;--blue:#1d5fe0;--gold:#ffc61a;--fg:#fff;--muted:#aab6da;--line:#1b316f;color-scheme:dark;
+--display:'Poppins',system-ui,sans-serif;--body:'Mukta',system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 1.08rem/1.7 var(--body)}
-.wrap{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}
-h2{font-size:2rem;margin-bottom:.5rem}
-h3{font-size:1.25rem}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.6 var(--body)}
+.wrap{max-width:64rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.5rem;margin:1.75rem 0 1rem}
+h3{font-size:1.05rem}
 p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-header{background:var(--blue);color:var(--on-blue)}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding-block:1rem;align-items:center}
-.logo{font:800 1.5rem var(--display)}
-.links{display:flex;flex-wrap:wrap;gap:1.1rem}
-.links a{text-decoration:none}
-.hero{padding-block:3rem 4rem;display:grid;gap:1.25rem;justify-items:start}
-.hero h1{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:800}
-.hero h1 span{color:var(--gold);display:block}
-.hero p{max-width:34rem}
-.btn{display:inline-block;background:var(--gold);color:#171a3a;font:600 1.05rem var(--body);padding:.65rem 1.4rem;border-radius:999px;border:0;text-decoration:none;cursor:pointer}
-section{padding-block:3.5rem;scroll-margin-top:1rem}
-.lead{color:var(--muted);max-width:38rem;margin-bottom:1.75rem}
-.count{display:flex;flex-wrap:wrap;gap:2.5rem;margin-bottom:1.5rem;font-variant-numeric:tabular-nums}
-.count b{display:block;font:800 3rem/1.1 var(--display);color:var(--pink)}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(10px,1fr));gap:4px}
-.days i{aspect-ratio:1;border-radius:50%;background:var(--line)}
-.days i.done{background:var(--gold)}
-.days i.today{background:var(--pink);outline:2px solid var(--pink);outline-offset:2px}
-.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:0 2.5rem}
-.topics div{border-top:2px solid var(--line);padding-block:1.1rem}
-.topics p{color:var(--muted)}
-.soon{border:2px dashed var(--pink);border-radius:1.25rem;padding:2.5rem 1.25rem;text-align:center}
-.join{background:var(--card);border-radius:1.25rem;padding:2rem 1.5rem;display:grid;gap:1rem;justify-items:start}
-.id{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
-.id code{font:800 1.5rem var(--display);user-select:all}
-.ghost{background:transparent;border:2px solid var(--line);color:var(--fg)}
-footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--gold)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-block:.75rem}
+.brand{font:800 1.4rem var(--display);color:var(--gold)}
+.btn{background:var(--gold);color:#00050e;border:0;border-radius:10px;padding:.5rem 1rem;font-weight:600}
+.ghost{background:transparent;color:var(--fg);border:2px solid var(--blue)}
+nav{position:sticky;top:0;background:var(--bg);border-block:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:.5rem;overflow-x:auto;padding-block:.6rem}
+nav button{white-space:nowrap;background:var(--card);color:var(--fg);border:0;border-radius:20px;padding:.4rem .9rem}
+nav button[aria-current="true"]{background:var(--gold);color:#00050e;font-weight:600}
+.search{width:100%;margin-top:1rem;padding:.75rem 1rem;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+.hero{text-align:center;display:grid;justify-items:center;gap:.6rem;padding-block:1.5rem}
+.hero img{width:min(19rem,85%);height:auto;border-radius:18px}
+.ribbon{background:var(--gold);color:#00050e;font-size:1.5rem;padding:.3rem 1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr));gap:.9rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:1rem;color:var(--fg);text-align:left;display:grid;gap:.35rem;align-content:start;min-width:0;overflow-wrap:anywhere}
+button.card:hover{border-color:var(--gold)}
+.card p,.muted{color:var(--muted)}
+.tag{color:var(--gold);font-weight:600;font-size:.95rem}
+.price{font:800 1.3rem var(--display);color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem}
+.form{display:grid;gap:.6rem;max-width:26rem}
+.form input,.form select{padding:.6rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);width:100%}
+#toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--fg);color:#00050e;padding:.6rem 1rem;border-radius:10px;width:max-content;max-width:calc(100% - 32px);z-index:9}
+footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;padding-block:1.5rem}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav><span class="logo">SHANI PANCHAL</span>
-      <div class="links"><a href="#safar">सफर</a><a href="#about">मेरे बारे में</a><a href="#topics">कंटेंट</a><a href="#products">प्रोडक्ट</a><a href="#contact">जुड़ें</a></div>
-    </nav>
-    <div class="hero">
-      <p><b>SHANI PANCHAL</b> · Next India</p>
-      <h1>राजस्थान से<span>दुनिया तक</span></h1>
-      <p>365 दिन, हर दिन एक नया वीडियो। अपने देश को जानने, दुनिया को समझने और रोज़ कुछ नया सीखने का सफर। चलो, दुनिया देखते हैं।</p>
-      <a class="btn" href="https://www.instagram.com/next_india_/" target="_blank" rel="noopener">Instagram पर फ़ॉलो करें</a>
-    </div>
-  </div>
+<header class="wrap top">
+  <span class="brand">SD CLOSE</span>
+  <button class="btn" type="button" data-go="cart">कार्ट <span id="count">0</span></button>
 </header>
-
+<nav aria-label="मेन्यू"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
-  <section id="safar">
-    <h2>365 दिन का सफर</h2>
-    <p class="lead">सफर 3 दिसंबर 2026 से शुरू हुआ। हर बिंदु एक दिन है।</p>
-    <div class="count"><div><b id="gone">–</b>आज का दिन</div><div><b id="left">–</b>दिन बाकी</div></div>
-    <div class="days" id="days" role="img" aria-label="365 दिनों का कैलेंडर"></div>
-  </section>
-
-  <section id="about">
-    <h2>मेरे बारे में</h2>
-    <p class="lead">मैं राजस्थान की एक लड़की हूँ और यहीं से अपना सफर शुरू कर रही हूँ। मेरा सपना सिर्फ़ घूमना नहीं है। मैं अपने देश को जानना, दुनिया को समझना और जो सीखूँ वह आपके साथ बाँटना चाहती हूँ। यह पेज हर पीढ़ी के लिए है: बच्चे, युवा और बड़े।</p>
-  </section>
-
-  <section id="topics">
-    <h2>यहाँ क्या मिलेगा</h2>
-    <p class="lead">छोटे, रंगीन वीडियो, आम बोलचाल की हिंदी में।</p>
-    <div class="topics">
-      <div><h3>भारत की कहानियाँ</h3><p>अलग-अलग राज्यों की बातें, जगहें और लोग।</p></div>
-      <div><h3>अनोखी दुनिया</h3><p>दुनिया के दिलचस्प देश और हैरान करने वाली बातें।</p></div>
-      <div><h3>प्रेरणा</h3><p>ज़िंदगी की बातें जो आगे बढ़ने का हौसला दें।</p></div>
-      <div><h3>बच्चों के लिए</h3><p>प्यार से समझाए गए फ़ायदे और नुकसान।</p></div>
-      <div><h3>लड़कियों के लिए</h3><p>ज़रूरी सावधानियाँ और रहन-सहन की बातें।</p></div>
-      <div><h3>हँसी-मज़ाक</h3><p>पोल, चैलेंज, नाम की शायरी और मनोरंजन।</p></div>
-    </div>
-  </section>
-
-  <section id="products">
-    <h2>Next India प्रोडक्ट</h2>
-    <p class="lead">ब्रांड का अगला कदम।</p>
-    <div class="soon"><h3>जल्द आ रहा है</h3><p>नए प्रोडक्ट की जानकारी सबसे पहले Instagram पर मिलेगी।</p></div>
-  </section>
-
-  <section id="contact">
-    <div class="join">
-      <h2>सफर में साथ जुड़िए</h2>
-      <p>वीडियो देखिए, शेयर कीजिए और कमेंट में बताइए कि आप कहाँ से देख रहे हैं। सवाल या सहयोग के लिए Instagram पर मैसेज करें।</p>
-      <div class="id"><code>Next_india_</code><button class="btn ghost" id="copy" type="button">ID कॉपी करें</button></div>
-      <a class="btn" href="https://www.instagram.com/next_india_/" target="_blank" rel="noopener">Instagram खोलें</a>
-    </div>
-  </section>
+  <input class="search" id="q" type="search" placeholder="पढ़ाई, सामान या सेवा खोजें…" aria-label="खोजें">
+  <div id="view"></div>
 </main>
-
-<footer><div class="wrap">SHANI PANCHAL · Next India · राजस्थान से दुनिया तक · जय हिंद</div></footer>
-
+<footer><div class="wrap">
+  <p class="brand">SD CLOSE</p>
+  <p>Smart Choice for a Better Tomorrow</p>
+  <p class="muted">© 2026 SHANI PANCHAL</p>
+  <p><button class="btn ghost" type="button" data-go="admin">प्रोडक्ट जोड़ें (डेमो)</button></p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
 <script>
 (function(){
-  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date()).split('-').map(Number);
-  var n=Math.floor((Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(2026,11,3))/864e5)+1;
-  n=Math.max(0,Math.min(365,n));
-  document.getElementById('gone').textContent=n;
-  document.getElementById('left').textContent=365-n;
-  var g=document.getElementById('days');
-  for(var i=1;i<=365;i++){var d=document.createElement('i');if(i<n)d.className='done';else if(i===n)d.className='today';g.appendChild(d);}
-  var b=document.getElementById('copy');
-  b.addEventListener('click',function(){
-    function fail(){var r=document.createRange();r.selectNodeContents(document.querySelector('.id code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='ID चुन ली है, कॉपी करें';}
-    if(!navigator.clipboard)return fail();
-    navigator.clipboard.writeText('Next_india_').then(function(){b.textContent='कॉपी हो गई';},fail);
-  });
+  var WHATSAPP=''; /* देश कोड के साथ ऑर्डर वाला नंबर, जैसे 91XXXXXXXXXX */
+  var TABS=[['home','होम'],['study','पढ़ाई'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['fun','More & Fun'],['cart','कार्ट']];
+  var INFO={
+    study:[['कक्षा 1–5','हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन'],['कक्षा 6–8','NCERT/RBSE नोट्स, महत्वपूर्ण प्रश्न'],['कक्षा 9–10','अध्यायवार नोट्स, मॉडल पेपर'],['कक्षा 11–12','विषयवार अध्ययन सामग्री']],
+    exams:[['REET / CTET','सिलेबस, नोट्स, मॉक टेस्ट'],['UPSC / RPSC','करंट अफेयर्स और अध्ययन सामग्री'],['SSC / Railway','पिछले पेपर और अभ्यास'],['Police / Patwari','राजस्थान सामान्य ज्ञान और टेस्ट']],
+    daily:[['डेयरी','दूध, दही, पनीर'],['फल और सब्ज़ियाँ','ताज़ा दैनिक सामान'],['किराना','आटा, दाल, चावल, मसाले'],['घरेलू सामान','सफ़ाई और रोज़मर्रा की चीज़ें']],
+    news:[['राजस्थान','राज्य की खबरें'],['शिक्षा और रोज़गार','भर्ती, परीक्षा और पढ़ाई'],['खेल','मैच और खिलाड़ी'],['देश-दुनिया','सामान्य जानकारी']],
+    fun:[['मनोरंजन','मज़ेदार सामग्री'],['क्विज़ और पोल','खेलिए और सीखिए']]
+  };
+  var LINKS=[['राष्ट्रीय छात्रवृत्ति पोर्टल','छात्रवृत्ति की सरकारी जानकारी','https://scholarships.gov.in/'],['DigiLocker','डिजिटल दस्तावेज़','https://www.digilocker.gov.in/'],['DIKSHA','सरकारी शिक्षा सामग्री','https://diksha.gov.in/'],['Sarkari Result','भर्ती की जानकारी। निजी वेबसाइट है, सरकारी नहीं','https://www.sarkariresult.com/']];
+  var START=[{id:1,name:'नोटबुक सेट',price:120,cat:'Books',demo:1},{id:2,name:'स्कूल बैग',price:499,cat:'Shopping',demo:1},{id:3,name:'स्टेशनरी किट',price:199,cat:'Books',demo:1}];
+  function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d;}catch(e){return d;}}
+  function save(){try{localStorage.setItem('sdc_products',JSON.stringify(products));localStorage.setItem('sdc_cart',JSON.stringify(cart));}catch(e){}}
+  var products=load('sdc_products',START),cart=load('sdc_cart',[]),tab='home';
+  var view=document.getElementById('view'),q=document.getElementById('q'),timer;
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+  function add(p){var c=el(p.tag||'div',p.cls||'card');(p.kids||[]).forEach(function(k){c.appendChild(k);});return c;}
+  function btn(text,fn,cls){var b=el('button',cls||'btn',text);b.type='button';b.addEventListener('click',fn);return b;}
+  function money(n){return '₹'+Number(n).toLocaleString('en-IN');}
+  function toast(m){var t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(function(){t.hidden=true;},2500);}
+  function count(){document.getElementById('count').textContent=cart.reduce(function(s,p){return s+p.qty;},0);}
+  function grid(items){var g=el('div','grid');items.forEach(function(i){g.appendChild(i);});return g;}
+  function info(a){return add({kids:[el('h3','',a[0]),el('p','',a[1]),el('span','tag','जल्द आ रहा है')]});}
+  function link(a){var l=el('a','',a[0]+' खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return add({kids:[el('h3','',a[0]),el('p','',a[1]),l]});}
+  function product(p){return add({kids:[el('h3','',p.name),el('p','',p.cat+(p.demo?' · उदाहरण कीमत':'')),el('span','price',money(p.price)),btn('कार्ट में जोड़ें',function(){var i=cart.find(function(x){return x.id===p.id;});if(i)i.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});save();count();toast('कार्ट में जुड़ गया');})]});}
+  function change(p,n){p.qty+=n;if(p.qty<1)cart=cart.filter(function(x){return x!==p;});save();count();render();}
+  function order(){
+    if(!WHATSAPP){toast('ऑर्डर वाला WhatsApp नंबर अभी नहीं जुड़ा है');return;}
+    var total=cart.reduce(function(s,p){return s+p.price*p.qty;},0);
+    var msg='नमस्ते, मुझे ये सामान ऑर्डर करना है:\n'+cart.map(function(p){return p.name+' x '+p.qty+' = '+money(p.price*p.qty);}).join('\n')+'\nकुल '+money(total);
+    window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
+  }
+  function head(t){view.appendChild(el('h2','',t));}
+  function render(){
+    view.textContent='';
+    document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.go===tab));});
+    var s=q.value.trim().toLowerCase();
+    if(s){
+      var found=[];
+      products.forEach(function(p){if((p.name+' '+p.cat).toLowerCase().includes(s))found.push(product(p));});
+      Object.keys(INFO).forEach(function(k){INFO[k].forEach(function(a){if(a.join(' ').toLowerCase().includes(s))found.push(info(a));});});
+      LINKS.forEach(function(a){if((a[0]+' '+a[1]).toLowerCase().includes(s))found.push(link(a));});
+      head('खोज के नतीजे');view.appendChild(found.length?grid(found):el('p','muted','कुछ नहीं मिला। दूसरा शब्द लिखकर देखें।'));return;
+    }
+    if(tab==='home'){
+      var hero=el('div','hero'),img=el('img');img.onerror=function(){img.remove();};img.src='logo.jpg';img.alt='SD CLOSE लोगो';img.width=584;img.height=530;
+      hero.append(img,el('h1','ribbon','All in One Hub'),el('p','','Study · Shop · Learn · Grow'),el('p','tag','Dream Big… Grow Bigger…'));view.appendChild(hero);
+      view.appendChild(grid(TABS.slice(1).map(function(t){var b=btn('',function(){go(t[0]);},'card');b.append(el('h3','',t[1]),el('p','','खोलें →'));return b;})));
+    }else if(tab==='shop'){
+      head('शॉपिंग');view.appendChild(products.length?grid(products.map(product)):el('p','muted','अभी कोई प्रोडक्ट नहीं है।'));
+    }else if(tab==='services'){
+      head('ऑनलाइन सेवाएँ');view.appendChild(grid(LINKS.map(link)));
+    }else if(tab==='cart'){
+      head('मेरा कार्ट');
+      if(!cart.length){view.appendChild(el('p','muted','आपका कार्ट खाली है। शॉपिंग से सामान जोड़ें।'));return;}
+      cart.forEach(function(p){view.appendChild(add({cls:'card row',kids:[el('b','',p.name+' · '+money(p.price)+' × '+p.qty),add({cls:'row',kids:[btn('−',function(){change(p,-1);},'btn ghost'),btn('+',function(){change(p,1);},'btn ghost')]})]}));});
+      view.appendChild(el('p','price','कुल: '+money(cart.reduce(function(a,p){return a+p.price*p.qty;},0))));
+      view.appendChild(btn('WhatsApp पर ऑर्डर करें',order));
+    }else if(tab==='admin'){
+      head('प्रोडक्ट जोड़ें');view.appendChild(el('p','muted','यह डेमो है। जोड़ा गया सामान सिर्फ़ इसी फ़ोन या ब्राउज़र में दिखेगा।'));
+      var f=el('form','form');
+      f.innerHTML='<input id="pn" placeholder="प्रोडक्ट का नाम" aria-label="नाम" required><input id="pp" type="number" min="0" placeholder="कीमत (₹)" aria-label="कीमत" required><select id="pc" aria-label="श्रेणी"><option>Shopping</option><option>Daily Needs</option><option>Books</option></select><button class="btn">प्रोडक्ट जोड़ें</button>';
+      f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('#pn').value.trim();if(!n)return;products.push({id:Date.now(),name:n,price:Number(f.querySelector('#pp').value),cat:f.querySelector('#pc').value});save();f.reset();toast('प्रोडक्ट सेव हो गया');});
+      view.appendChild(f);
+    }else{
+      head(TABS.find(function(t){return t[0]===tab;})[1]);view.appendChild(grid(INFO[tab].map(info)));
+    }
+  }
+  function go(t){tab=t;q.value='';render();window.scrollTo(0,0);}
+  TABS.forEach(function(t){var b=el('button','',t[1]);b.type='button';b.dataset.go=t[0];document.getElementById('tabs').appendChild(b);});
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
+  q.addEventListener('input',render);
+  count();render();
 })();
 </script>
 </body>
