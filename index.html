@@ -74,6 +74,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     fun:[['मनोरंजन','मज़ेदार सामग्री'],['क्विज़ और पोल','खेलिए और सीखिए']]
   };
   var LINKS=[['राष्ट्रीय छात्रवृत्ति पोर्टल','छात्रवृत्ति की सरकारी जानकारी','https://scholarships.gov.in/'],['DigiLocker','डिजिटल दस्तावेज़','https://www.digilocker.gov.in/'],['DIKSHA','सरकारी शिक्षा सामग्री','https://diksha.gov.in/'],['Sarkari Result','भर्ती की जानकारी। निजी वेबसाइट है, सरकारी नहीं','https://www.sarkariresult.com/']];
+  var TEACHERS=[['Divyanshi Sharma','शिक्षक (Teacher)']];
   var START=[{id:1,name:'नोटबुक सेट',price:120,cat:'Books',demo:1},{id:2,name:'स्कूल बैग',price:499,cat:'Shopping',demo:1},{id:3,name:'स्टेशनरी किट',price:199,cat:'Books',demo:1}];
   function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d;}catch(e){return d;}}
   function save(){try{localStorage.setItem('sdc_products',JSON.stringify(products));localStorage.setItem('sdc_cart',JSON.stringify(cart));}catch(e){}}
@@ -105,6 +106,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       var found=[];
       products.forEach(function(p){if((p.name+' '+p.cat).toLowerCase().includes(s))found.push(product(p));});
       Object.keys(INFO).forEach(function(k){INFO[k].forEach(function(a){if(a.join(' ').toLowerCase().includes(s))found.push(info(a));});});
+      TEACHERS.forEach(function(a){if(a.join(' ').toLowerCase().includes(s))found.push(add({kids:[el('h3','',a[0]),el('p','',a[1])]}));});
       LINKS.forEach(function(a){if((a[0]+' '+a[1]).toLowerCase().includes(s))found.push(link(a));});
       head('खोज के नतीजे');view.appendChild(found.length?grid(found):el('p','muted','कुछ नहीं मिला। दूसरा शब्द लिखकर देखें।'));return;
     }
@@ -130,6 +132,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       view.appendChild(f);
     }else{
       head(TABS.find(function(t){return t[0]===tab;})[1]);view.appendChild(grid(INFO[tab].map(info)));
+      if(tab==='study'){head('हमारे शिक्षक');view.appendChild(grid(TEACHERS.map(function(a){return add({kids:[el('h3','',a[0]),el('p','',a[1])]});})));}
     }
   }
   function go(t){tab=t;q.value='';render();window.scrollTo(0,0);}
