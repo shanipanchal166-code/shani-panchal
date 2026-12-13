@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHANI PANCHAL</title>
+<meta name="description" content="SHANI PANCHAL · Next India: राजस्थान से दुनिया तक, 365 दिन का सफर">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<style>
+:root{--bg:#f5f7ff;--card:#fff;--fg:#171a3a;--muted:#545876;--blue:#2536a8;--on-blue:#fff;--gold:#ffb100;--pink:#d61f6b;--line:#d8dcf0;
+--display:'Baloo 2',system-ui,sans-serif;--body:'Mukta',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1026;--card:#181b3a;--fg:#eef0ff;--muted:#a9add0;--blue:#1d2a85;--pink:#ff5c9d;--line:#2d3160;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.08rem/1.7 var(--body)}
+.wrap{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:2rem;margin-bottom:.5rem}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+header{background:var(--blue);color:var(--on-blue)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding-block:1rem;align-items:center}
+.logo{font:800 1.5rem var(--display)}
+.links{display:flex;flex-wrap:wrap;gap:1.1rem}
+.links a{text-decoration:none}
+.hero{padding-block:3rem 4rem;display:grid;gap:1.25rem;justify-items:start}
+.hero h1{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:800}
+.hero h1 span{color:var(--gold);display:block}
+.hero p{max-width:34rem}
+.btn{display:inline-block;background:var(--gold);color:#171a3a;font:600 1.05rem var(--body);padding:.65rem 1.4rem;border-radius:999px;border:0;text-decoration:none;cursor:pointer}
+section{padding-block:3.5rem;scroll-margin-top:1rem}
+.lead{color:var(--muted);max-width:38rem;margin-bottom:1.75rem}
+.count{display:flex;flex-wrap:wrap;gap:2.5rem;margin-bottom:1.5rem;font-variant-numeric:tabular-nums}
+.count b{display:block;font:800 3rem/1.1 var(--display);color:var(--pink)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(10px,1fr));gap:4px}
+.days i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.days i.done{background:var(--gold)}
+.days i.today{background:var(--pink);outline:2px solid var(--pink);outline-offset:2px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:0 2.5rem}
+.topics div{border-top:2px solid var(--line);padding-block:1.1rem}
+.topics p{color:var(--muted)}
+.soon{border:2px dashed var(--pink);border-radius:1.25rem;padding:2.5rem 1.25rem;text-align:center}
+.join{background:var(--card);border-radius:1.25rem;padding:2rem 1.5rem;display:grid;gap:1rem;justify-items:start}
+.id{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.id code{font:800 1.5rem var(--display);user-select:all}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--fg)}
+footer{border-top:1px solid var(--line);padding-block:1.5rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><span class="logo">SHANI PANCHAL</span>
+      <div class="links"><a href="#safar">सफर</a><a href="#about">मेरे बारे में</a><a href="#topics">कंटेंट</a><a href="#products">प्रोडक्ट</a><a href="#contact">जुड़ें</a></div>
+    </nav>
+    <div class="hero">
+      <p><b>SHANI PANCHAL</b> · Next India</p>
+      <h1>राजस्थान से<span>दुनिया तक</span></h1>
+      <p>365 दिन, हर दिन एक नया वीडियो। अपने देश को जानने, दुनिया को समझने और रोज़ कुछ नया सीखने का सफर। चलो, दुनिया देखते हैं।</p>
+      <a class="btn" href="https://www.instagram.com/next_india_/" target="_blank" rel="noopener">Instagram पर फ़ॉलो करें</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="safar">
+    <h2>365 दिन का सफर</h2>
+    <p class="lead">सफर 3 दिसंबर 2026 से शुरू हुआ। हर बिंदु एक दिन है।</p>
+    <div class="count"><div><b id="gone">–</b>आज का दिन</div><div><b id="left">–</b>दिन बाकी</div></div>
+    <div class="days" id="days" role="img" aria-label="365 दिनों का कैलेंडर"></div>
+  </section>
+
+  <section id="about">
+    <h2>मेरे बारे में</h2>
+    <p class="lead">मैं राजस्थान की एक लड़की हूँ और यहीं से अपना सफर शुरू कर रही हूँ। मेरा सपना सिर्फ़ घूमना नहीं है। मैं अपने देश को जानना, दुनिया को समझना और जो सीखूँ वह आपके साथ बाँटना चाहती हूँ। यह पेज हर पीढ़ी के लिए है: बच्चे, युवा और बड़े।</p>
+  </section>
+
+  <section id="topics">
+    <h2>यहाँ क्या मिलेगा</h2>
+    <p class="lead">छोटे, रंगीन वीडियो, आम बोलचाल की हिंदी में।</p>
+    <div class="topics">
+      <div><h3>भारत की कहानियाँ</h3><p>अलग-अलग राज्यों की बातें, जगहें और लोग।</p></div>
+      <div><h3>अनोखी दुनिया</h3><p>दुनिया के दिलचस्प देश और हैरान करने वाली बातें।</p></div>
+      <div><h3>प्रेरणा</h3><p>ज़िंदगी की बातें जो आगे बढ़ने का हौसला दें।</p></div>
+      <div><h3>बच्चों के लिए</h3><p>प्यार से समझाए गए फ़ायदे और नुकसान।</p></div>
+      <div><h3>लड़कियों के लिए</h3><p>ज़रूरी सावधानियाँ और रहन-सहन की बातें।</p></div>
+      <div><h3>हँसी-मज़ाक</h3><p>पोल, चैलेंज, नाम की शायरी और मनोरंजन।</p></div>
+    </div>
+  </section>
+
+  <section id="products">
+    <h2>Next India प्रोडक्ट</h2>
+    <p class="lead">ब्रांड का अगला कदम।</p>
+    <div class="soon"><h3>जल्द आ रहा है</h3><p>नए प्रोडक्ट की जानकारी सबसे पहले Instagram पर मिलेगी।</p></div>
+  </section>
+
+  <section id="contact">
+    <div class="join">
+      <h2>सफर में साथ जुड़िए</h2>
+      <p>वीडियो देखिए, शेयर कीजिए और कमेंट में बताइए कि आप कहाँ से देख रहे हैं। सवाल या सहयोग के लिए Instagram पर मैसेज करें।</p>
+      <div class="id"><code>Next_india_</code><button class="btn ghost" id="copy" type="button">ID कॉपी करें</button></div>
+      <a class="btn" href="https://www.instagram.com/next_india_/" target="_blank" rel="noopener">Instagram खोलें</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">SHANI PANCHAL · Next India · राजस्थान से दुनिया तक · जय हिंद</div></footer>
+
+<script>
+(function(){
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date()).split('-').map(Number);
+  var n=Math.floor((Date.UTC(parts[0],parts[1]-1,parts[2])-Date.UTC(2026,11,3))/864e5)+1;
+  n=Math.max(0,Math.min(365,n));
+  document.getElementById('gone').textContent=n;
+  document.getElementById('left').textContent=365-n;
+  var g=document.getElementById('days');
+  for(var i=1;i<=365;i++){var d=document.createElement('i');if(i<n)d.className='done';else if(i===n)d.className='today';g.appendChild(d);}
+  var b=document.getElementById('copy');
+  b.addEventListener('click',function(){
+    function fail(){var r=document.createRange();r.selectNodeContents(document.querySelector('.id code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='ID चुन ली है, कॉपी करें';}
+    if(!navigator.clipboard)return fail();
+    navigator.clipboard.writeText('Next_india_').then(function(){b.textContent='कॉपी हो गई';},fail);
+  });
+})();
+</script>
+</body>
+</html>
