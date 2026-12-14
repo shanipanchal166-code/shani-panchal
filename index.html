@@ -65,7 +65,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
 <script>
 (function(){
   var WHATSAPP=''; /* देश कोड के साथ ऑर्डर वाला नंबर, जैसे 91XXXXXXXXXX */
-  var TABS=[['home','होम'],['study','पढ़ाई'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['fun','More & Fun'],['cart','कार्ट']];
+  var TABS=[['home','होम'],['study','कक्षाएँ'],['library','Study Material'],['quiz','Quiz & Test'],['teachers','Teachers'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['fun','More & Fun'],['cart','कार्ट']];
   var INFO={
     study:[['कक्षा 1–5','हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन'],['कक्षा 6–8','NCERT/RBSE नोट्स, महत्वपूर्ण प्रश्न'],['कक्षा 9–10','अध्यायवार नोट्स, मॉडल पेपर'],['कक्षा 11–12','विषयवार अध्ययन सामग्री']],
     exams:[['REET / CTET','सिलेबस, नोट्स, मॉक टेस्ट'],['UPSC / RPSC','करंट अफेयर्स और अध्ययन सामग्री'],['SSC / Railway','पिछले पेपर और अभ्यास'],['Police / Patwari','राजस्थान सामान्य ज्ञान और टेस्ट']],
@@ -75,6 +75,8 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   };
   var LINKS=[['राष्ट्रीय छात्रवृत्ति पोर्टल','छात्रवृत्ति की सरकारी जानकारी','https://scholarships.gov.in/'],['DigiLocker','डिजिटल दस्तावेज़','https://www.digilocker.gov.in/'],['DIKSHA','सरकारी शिक्षा सामग्री','https://diksha.gov.in/'],['Sarkari Result','भर्ती की जानकारी। निजी वेबसाइट है, सरकारी नहीं','https://www.sarkariresult.com/']];
   var TEACHERS=[['Divyanshi Sharma','शिक्षक (Teacher)']];
+  var MATERIAL=[]; /* ['शीर्षक','कक्षा · विषय','https://लिंक'] */
+  var QUIZ=[]; /* {q:'प्रश्न',opts:['क','ख'],correct:0,meta:'कक्षा · विषय'} */
   var START=[{id:1,name:'नोटबुक सेट',price:120,cat:'Books',demo:1},{id:2,name:'स्कूल बैग',price:499,cat:'Shopping',demo:1},{id:3,name:'स्टेशनरी किट',price:199,cat:'Books',demo:1}];
   function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d;}catch(e){return d;}}
   function save(){try{localStorage.setItem('sdc_products',JSON.stringify(products));localStorage.setItem('sdc_cart',JSON.stringify(cart));}catch(e){}}
@@ -114,6 +116,13 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       var hero=el('div','hero'),img=el('img');img.onerror=function(){img.remove();};img.src='logo.jpg';img.alt='SD CLOSE लोगो';img.width=584;img.height=530;
       hero.append(img,el('h1','ribbon','All in One Hub'),el('p','','Study · Shop · Learn · Grow'),el('p','tag','Dream Big… Grow Bigger…'));view.appendChild(hero);
       view.appendChild(grid(TABS.slice(1).map(function(t){var b=btn('',function(){go(t[0]);},'card');b.append(el('h3','',t[1]),el('p','','खोलें →'));return b;})));
+    }else if(tab==='library'){
+      head('Study Material');view.appendChild(MATERIAL.length?grid(MATERIAL.map(function(a){var l=el('a','','खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return add({kids:[el('h3','',a[0]),el('p','',a[1]),l]});})):el('p','muted','नोट्स, PDF और वीडियो जल्द जोड़े जाएँगे।'));
+    }else if(tab==='quiz'){
+      head('Quiz & Test');if(!QUIZ.length)view.appendChild(el('p','muted','प्रश्न जल्द जोड़े जाएँगे।'));
+      QUIZ.forEach(function(x){var out=el('span','tag','');view.appendChild(add({kids:[el('h3','',x.q),el('p','',x.meta)].concat(x.opts.map(function(o,j){return btn(o,function(){out.textContent=j===x.correct?'सही उत्तर!':'गलत, फिर कोशिश करें।';},'btn ghost');}),[out])}));});
+    }else if(tab==='teachers'){
+      head('हमारे शिक्षक');view.appendChild(grid(TEACHERS.map(function(a){return add({kids:[el('h3','',a[0]),el('p','',a[1])]});})));
     }else if(tab==='shop'){
       head('शॉपिंग');view.appendChild(products.length?grid(products.map(product)):el('p','muted','अभी कोई प्रोडक्ट नहीं है।'));
     }else if(tab==='services'){
@@ -132,7 +141,6 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       view.appendChild(f);
     }else{
       head(TABS.find(function(t){return t[0]===tab;})[1]);view.appendChild(grid(INFO[tab].map(info)));
-      if(tab==='study'){head('हमारे शिक्षक');view.appendChild(grid(TEACHERS.map(function(a){return add({kids:[el('h3','',a[0]),el('p','',a[1])]});})));}
     }
   }
   function go(t){tab=t;q.value='';render();window.scrollTo(0,0);}
