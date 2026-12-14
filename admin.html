@@ -13,7 +13,9 @@ nav button{background:#071338;color:#fff}nav button.on{background:#ffc61a;color:
 [hidden]{display:none!important}
 </style></head><body>
 <h1>My Admin Dashboard</h1><p id="msg" role="status"></p>
-<form id="login"><input id="email" type="email" placeholder="Admin ईमेल" autocomplete="username" required><input id="pass" type="password" placeholder="पासवर्ड" autocomplete="current-password" required><button>Login</button></form>
+<form id="login"><input id="email" type="email" placeholder="Admin ईमेल" autocomplete="username" required><input id="pass" type="password" placeholder="पासवर्ड" autocomplete="current-password" required><button>Login</button> <button id="forgot" type="button">पासवर्ड भूल गए?</button></form>
+<form id="reset" hidden><input id="newpass" type="password" minlength="8" placeholder="नया पासवर्ड (कम से कम 8 अक्षर)" autocomplete="new-password" required><button>नया पासवर्ड सेव करें</button></form>
+<p><a href="./" style="color:#ffc61a">← वेबसाइट पर वापस</a></p>
 <div id="app" hidden><button id="out" type="button">Logout</button><nav id="nav"></nav><h2 id="title"></h2><form id="form"></form><div id="list"></div></div>
 <script>
 var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
@@ -95,5 +97,11 @@ function loadList(){
       l.appendChild(d);});
   }).catch(fail);
 }
+$('forgot').onclick=function(){var m=$('email').value.trim();if(!m){say('पहले ऊपर अपना ईमेल लिखें');return;}say('भेज रहे हैं…');
+  api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),'POST',{email:m}).then(function(){say('अगर यह ईमेल दर्ज है, तो पासवर्ड बदलने का लिंक भेज दिया गया है');}).catch(fail);};
+var hash=new URLSearchParams(location.hash.slice(1));
+if(hash.get('error_description'))say('लिंक काम नहीं कर रहा: '+hash.get('error_description'));
+if(hash.get('type')==='recovery'&&hash.get('access_token')){token=hash.get('access_token');history.replaceState(null,'',location.pathname);$('login').hidden=true;$('reset').hidden=false;}
+$('reset').onsubmit=function(e){e.preventDefault();api('/auth/v1/user','PUT',{password:$('newpass').value}).then(function(){$('newpass').value='';$('reset').hidden=true;logout();say('पासवर्ड बदल गया। अब Login करें');}).catch(fail);};
 Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=S[k][0];b.onclick=function(){show(k);};$('nav').appendChild(b);});
 </script></body></html>
