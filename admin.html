@@ -28,6 +28,10 @@ banners:['फोटो और बैनर',[['title','शीर्षक'],['ur
 teachers:['शिक्षक',[['title','नाम'],['details','विषय / पद']]],
 students:['विद्यार्थी',[['name','नाम'],['class','कक्षा'],['note','टिप्पणी']]],
 news:['News और जानकारी',[['title','शीर्षक'],['details','पूरी जानकारी'],['url','लिंक']]],
+exams:['प्रतियोगी परीक्षा',[['title','परीक्षा'],['details','जानकारी'],['url','लिंक']]],
+daily:['डेली नीड्स',[['title','नाम'],['details','जानकारी'],['url','लिंक']]],
+services:['ऑनलाइन सेवाएँ',[['title','सेवा'],['details','जानकारी'],['url','लिंक']]],
+fun:['More & Fun',[['title','शीर्षक'],['details','जानकारी'],['url','लिंक']]],
 settings:['वेबसाइट Settings',[['title','सेटिंग'],['details','मान']]]};
 var token='',tab='classes',editing=null;
 function $(i){return document.getElementById(i);}
@@ -41,14 +45,23 @@ function api(path,method,body,type){
       return d;});});
 }
 function fail(e){say('गड़बड़: '+e.message);}
-function logout(){token='';$('app').hidden=true;$('login').hidden=false;}
+function logout(){token='';try{sessionStorage.removeItem('sdc_token');}catch(e){}$('app').hidden=true;$('login').hidden=false;}
 $('login').onsubmit=function(e){e.preventDefault();say('जाँच हो रही है…');
   api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('pass').value}).then(function(d){
-    token=d.access_token;return api('/rest/v1/rpc/is_admin','POST',{});
-  }).then(function(ok){
-    if(!ok){logout();say('यह खाता Admin नहीं है।');return;}
-    $('pass').value='';$('login').hidden=true;$('app').hidden=false;say('');show(tab);
-  }).catch(fail);};
+    token=d.access_token;return enter();}).catch(fail);};
+function keep(v){try{if(v)sessionStorage.setItem('sdc_token',v);else sessionStorage.removeItem('sdc_token');}catch(e){}}
+function enter(){return api('/rest/v1/rpc/is_admin','POST',{}).then(function(ok){
+  if(!ok){logout();say('यह खाता Admin नहीं है।');return;}
+  keep(token);$('pass').value='';$('login').hidden=true;$('app').hidden=false;say('');
+  var want=hash.get('tab'),id=Number(hash.get('edit'));show(S[want]?want:tab);
+  if(S[want]&&id)api('/rest/v1/items?select=*&id=eq.'+id).then(function(r){if(r[0]){editing=id;buildForm(r[0]);}}).catch(fail);
+});}
+var DEF={classes:[['कक्षा 1–5','हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन'],['कक्षा 6–8','NCERT/RBSE नोट्स, महत्वपूर्ण प्रश्न'],['कक्षा 9–10','अध्यायवार नोट्स, मॉडल पेपर'],['कक्षा 11–12','विषयवार अध्ययन सामग्री']],
+exams:[['REET / CTET','सिलेबस, नोट्स, मॉक टेस्ट'],['UPSC / RPSC','करंट अफेयर्स और अध्ययन सामग्री'],['SSC / Railway','पिछले पेपर और अभ्यास'],['Police / Patwari','राजस्थान सामान्य ज्ञान और टेस्ट']],
+daily:[['डेयरी','दूध, दही, पनीर'],['फल और सब्ज़ियाँ','ताज़ा दैनिक सामान'],['किराना','आटा, दाल, चावल, मसाले'],['घरेलू सामान','सफ़ाई और रोज़मर्रा की चीज़ें']],
+news:[['राजस्थान','राज्य की खबरें'],['शिक्षा और रोज़गार','भर्ती, परीक्षा और पढ़ाई'],['खेल','मैच और खिलाड़ी'],['देश-दुनिया','सामान्य जानकारी']],
+fun:[['मनोरंजन','मज़ेदार सामग्री'],['क्विज़ और पोल','खेलिए और सीखिए']],
+services:[['राष्ट्रीय छात्रवृत्ति पोर्टल','छात्रवृत्ति की सरकारी जानकारी','https://scholarships.gov.in/'],['DigiLocker','डिजिटल दस्तावेज़','https://www.digilocker.gov.in/'],['DIKSHA','सरकारी शिक्षा सामग्री','https://diksha.gov.in/'],['Sarkari Result','भर्ती की जानकारी। निजी वेबसाइट है, सरकारी नहीं','https://www.sarkariresult.com/']]};
 $('out').onclick=function(){logout();say('Logout हो गया');};
 function table(){return tab==='students'?'students':'items';}
 function show(t){tab=t;editing=null;say('');
@@ -88,7 +101,7 @@ function loadList(){
   var t=tab;
   api('/rest/v1/'+table()+'?select=*&order=id.desc'+(table()==='items'?'&section=eq.'+t:'')).then(function(rows){
     if(t!==tab)return;var l=$('list');l.textContent='';
-    if(!rows.length)l.textContent='अभी कुछ नहीं है।';
+    if(!rows.length){l.textContent='अभी कुछ नहीं है।';if(DEF[t]){var s=document.createElement('button');s.type='button';s.textContent='वेबसाइट पर दिख रही चीज़ें यहाँ लाएँ';s.style.display='block';s.onclick=function(){s.disabled=true;api('/rest/v1/items','POST',DEF[t].map(function(a){return {section:t,title:a[0],details:a[1],url:a[2]||null};})).then(function(){show(t);}).catch(fail);};l.appendChild(s);}}
     rows.forEach(function(r){
       var d=document.createElement('div');d.className='item';
       var s=document.createElement('div');s.textContent=[r.title||r.name,r.class,r.details||r.note,r.price!=null?'₹'+r.price:''].filter(Boolean).join(' · ');d.appendChild(s);
@@ -104,4 +117,6 @@ if(hash.get('error_description'))say('लिंक काम नहीं कर
 if(hash.get('type')==='recovery'&&hash.get('access_token')){token=hash.get('access_token');history.replaceState(null,'',location.pathname);$('login').hidden=true;$('reset').hidden=false;}
 $('reset').onsubmit=function(e){e.preventDefault();api('/auth/v1/user','PUT',{password:$('newpass').value}).then(function(){$('newpass').value='';$('reset').hidden=true;logout();say('पासवर्ड बदल गया। अब Login करें');}).catch(fail);};
 Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=S[k][0];b.onclick=function(){show(k);};$('nav').appendChild(b);});
+var saved='';try{saved=sessionStorage.getItem('sdc_token')||'';}catch(e){}
+if(saved&&$('reset').hidden){token=saved;enter().catch(function(){logout();});}
 </script></body></html>
