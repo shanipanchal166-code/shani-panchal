@@ -49,7 +49,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
 <body>
 <header class="wrap top">
   <span class="brand">SD CLOSE</span>
-  <span><a class="btn ghost" href="admin.html" style="text-decoration:none">Login</a> <button class="btn" type="button" data-go="cart">कार्ट <span id="count">0</span></button></span>
+  <span><button class="btn ghost" type="button" id="reload" aria-label="पेज रीफ़्रेश करें">🔄</button> <a class="btn ghost" href="admin.html" style="text-decoration:none">Login</a> <button class="btn" type="button" data-go="cart">कार्ट <span id="count">0</span></button></span>
 </header>
 <nav aria-label="मेन्यू"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
@@ -58,14 +58,17 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
 </main>
 <footer><div class="wrap">
   <p class="brand">SD CLOSE</p>
-  <p>Smart Choice for a Better Tomorrow</p>
+  <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
+  <p class="muted">वर्ज़न 6 · 14 दिसंबर</p>
 </div></footer>
 <div id="toast" role="status" hidden></div>
 <script>
 (function(){
   var WHATSAPP=''; /* देश कोड के साथ ऑर्डर वाला नंबर, जैसे 91XXXXXXXXXX */
-  var TAG='Dream Big… Grow Bigger…';
+  var TAG,HEAD,WORDS,LOGO;
+  function defaults(){TAG='Dream Big… Grow Bigger…';HEAD='All in One Hub';WORDS='Study · Shop · Learn · Grow';LOGO='logo.jpg';document.querySelectorAll('.brand').forEach(function(b){b.textContent='SD CLOSE';});document.getElementById('slogan').textContent='Smart Choice for a Better Tomorrow';}
+  defaults();
   var TABS=[['home','होम'],['study','कक्षाएँ'],['library','Study Material'],['quiz','Quiz & Test'],['teachers','Teachers'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['fun','More & Fun'],['cart','कार्ट']];
   var INFO={
     study:[['कक्षा 1–5','हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन'],['कक्षा 6–8','NCERT/RBSE नोट्स, महत्वपूर्ण प्रश्न'],['कक्षा 9–10','अध्यायवार नोट्स, मॉडल पेपर'],['कक्षा 11–12','विषयवार अध्ययन सामग्री']],
@@ -125,8 +128,8 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       head('खोज के नतीजे');view.appendChild(found.length?grid(found):el('p','muted','कुछ नहीं मिला। दूसरा शब्द लिखकर देखें।'));return;
     }
     if(tab==='home'){
-      var hero=el('div','hero'),img=el('img');img.onerror=function(){img.remove();};img.src='logo.jpg';img.alt='SD CLOSE लोगो';img.width=584;img.height=530;
-      hero.append(img,el('h1','ribbon','All in One Hub'),el('p','','Study · Shop · Learn · Grow'),el('p','tag',TAG));BANNERS.forEach(function(b){view.appendChild(ctl(add({kids:[pic(b.url)]}),'banners',b.id));});view.appendChild(hero);
+      var hero=el('div','hero'),img=el('img');img.onerror=function(){img.remove();};img.src=LOGO;img.alt='SD CLOSE लोगो';img.width=584;img.height=530;
+      hero.append(img,el('h1','ribbon',HEAD),el('p','',WORDS),el('p','tag',TAG));BANNERS.forEach(function(b){view.appendChild(ctl(add({kids:[pic(b.url)]}),'banners',b.id));});view.appendChild(hero);
       view.appendChild(grid(TABS.slice(1).map(function(t){var b=btn('',function(){go(t[0]);},'card');b.append(el('h3','',t[1]),el('p','','खोलें →'));return b;})));
     }else if(tab==='library'){
       head('Study Material');view.appendChild(MATERIAL.length?grid(MATERIAL.map(function(a){var l=el('a','','खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return ctl(add({kids:[el('h3','',a[0]),el('p','',a[1]),l]}),'material',a[3]);})):el('p','muted','नोट्स, PDF और वीडियो जल्द जोड़े जाएँगे।'));
@@ -165,10 +168,13 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     QUIZ=of('mcq').filter(function(x){return x.extra;}).map(function(x){return {id:x.id,q:x.title,meta:x.details||'',opts:x.extra.opts,correct:x.extra.correct};});
     products=of('products').map(function(x){return {id:x.id,name:x.title,price:x.price||0,cat:x.details||'',img:x.url};});
     BANNERS=of('banners').filter(function(x){return x.url;});
-    of('settings').forEach(function(x){if(x.title==='whatsapp')WHATSAPP=(x.details||'').replace(/\D/g,'');if(x.title==='tagline'&&x.details)TAG=x.details;});
+    defaults();
+    of('settings').forEach(function(x){if(x.title==='whatsapp')WHATSAPP=(x.details||'').replace(/\D/g,'');var v=x.details;if(x.title==='tagline'&&v)TAG=v;if(x.title==='heading'&&v)HEAD=v;if(x.title==='words'&&v)WORDS=v;if(x.title==='footer'&&v)document.getElementById('slogan').textContent=v;if(x.title==='brand'&&v)document.querySelectorAll('.brand').forEach(function(b){b.textContent=v;});if(x.title==='logo'&&/^https?:/.test(x.url||v||''))LOGO=x.url||v;});
     render();
   }).catch(function(){toast('नई जानकारी लोड नहीं हो पाई');});}
   pull();
+  document.getElementById('reload').addEventListener('click',function(){location.replace(location.pathname+'?v='+Date.now());});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)pull();});
   if(TOKEN)fetch(U+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok&&r.json();}).then(function(ok){if(ok===true){ADMIN=true;document.querySelector('a[href="admin.html"]').textContent='Admin';render();}});
 })();
 </script>
