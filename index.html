@@ -60,7 +60,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   <p class="brand">SD CLOSE</p>
   <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
-  <p class="muted">वर्ज़न 6 · 14 दिसंबर</p>
+  <p class="muted">वर्ज़न 7 · 14 दिसंबर</p>
 </div></footer>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -114,7 +114,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers'};
   function ctl(card,sec,id){if(!ADMIN||!id)return card;var r=el('div','row'),a=el('a','btn ghost','Edit');a.href='admin.html#tab='+sec+'&edit='+id;r.append(a,btn('Delete',function(){erase(id);},'btn ghost'));card.appendChild(r);return card;}
   function erase(id){if(!confirm('हटाना पक्का है?'))return;fetch(U+'/rest/v1/items?id=eq.'+id,{method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw 0;toast('हट गया');pull();}).catch(function(){toast('हट नहीं पाया। दोबारा Login करें');});}
-  function render(){draw();if(ADMIN&&SEC[tab]&&!q.value.trim()){var a=el('a','btn',tab==='home'?'➕ बैनर / फ़ोटो जोड़ें':'➕ नया जोड़ें');a.href='admin.html#tab='+SEC[tab];a.style.cssText='display:inline-block;margin-top:1rem;text-decoration:none';view.prepend(a);}}
+  function render(){draw();if(SEC[tab]&&!q.value.trim()){var w=el('div','row');w.style.cssText='justify-content:flex-start;margin-top:1rem';var put=function(s,t){var a=el('a','btn',t);a.href='admin.html#tab='+s;a.style.textDecoration='none';w.appendChild(a);};put(SEC[tab],tab==='library'?'📄 PDF / नोट्स जोड़ें':tab==='home'?'✏️ बैनर / फ़ोटो जोड़ें':'✏️ जोड़ें / एडिट करें');if(tab==='study')put('material','📄 PDF जोड़ें');if(!ADMIN)w.appendChild(el('span','muted','🔐 सिर्फ़ Admin'));view.prepend(w);}}
   function draw(){
     view.textContent='';
     document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.go===tab));});
