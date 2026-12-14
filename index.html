@@ -90,11 +90,14 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   function toast(m){var t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(function(){t.hidden=true;},2500);}
   function count(){document.getElementById('count').textContent=cart.reduce(function(s,p){return s+p.qty;},0);}
   function grid(items){var g=el('div','grid');items.forEach(function(i){g.appendChild(i);});return g;}
-  function info(a){return add({kids:[el('h3','',a[0]),el('p','',a[1]),a[2]?safe(a[3]):el('span','tag','जल्द आ रहा है')]});}
+  function info(a){return ctl(info0(a),a[5],a[4]);}
+  function info0(a){return add({kids:[el('h3','',a[0]),el('p','',a[1]),a[2]?safe(a[3]):el('span','tag','जल्द आ रहा है')]});}
   function safe(u,t){if(!/^https?:\/\//.test(u||''))return el('span');var l=el('a','',t||'खोलें ↗');l.href=u;l.target='_blank';l.rel='noopener';return l;}
   function pic(u){var i=el('img','photo');i.src=u;i.alt='';return i;}
-  function link(a){var l=el('a','',a[0]+' खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return add({kids:[el('h3','',a[0]),el('p','',a[1]),l]});}
-  function product(p){return add({kids:[p.img?pic(p.img):el('span'),el('h3','',p.name),el('p','',p.cat+(p.demo?' · उदाहरण कीमत':'')),el('span','price',money(p.price)),btn('कार्ट में जोड़ें',function(){var i=cart.find(function(x){return x.id===p.id;});if(i)i.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});save();count();toast('कार्ट में जुड़ गया');})]});}
+  function link(a){return ctl(link0(a),'services',a[3]);}
+  function link0(a){var l=el('a','',a[0]+' खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return add({kids:[el('h3','',a[0]),el('p','',a[1]),l]});}
+  function product(p){return ctl(product0(p),'products',p.id);}
+  function product0(p){return add({kids:[p.img?pic(p.img):el('span'),el('h3','',p.name),el('p','',p.cat+(p.demo?' · उदाहरण कीमत':'')),el('span','price',money(p.price)),btn('कार्ट में जोड़ें',function(){var i=cart.find(function(x){return x.id===p.id;});if(i)i.qty++;else cart.push({id:p.id,name:p.name,price:p.price,qty:1});save();count();toast('कार्ट में जुड़ गया');})]});}
   function change(p,n){p.qty+=n;if(p.qty<1)cart=cart.filter(function(x){return x!==p;});save();count();render();}
   function order(){
     if(!WHATSAPP){toast('ऑर्डर वाला WhatsApp नंबर अभी नहीं जुड़ा है');return;}
@@ -103,7 +106,13 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
   }
   function head(t){view.appendChild(el('h2','',t));}
-  function render(){
+  var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
+  var ADMIN=false,TOKEN='';try{TOKEN=sessionStorage.getItem('sdc_token')||'';}catch(e){}
+  var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers'};
+  function ctl(card,sec,id){if(!ADMIN||!id)return card;var r=el('div','row'),a=el('a','btn ghost','Edit');a.href='admin.html#tab='+sec+'&edit='+id;r.append(a,btn('Delete',function(){erase(id);},'btn ghost'));card.appendChild(r);return card;}
+  function erase(id){if(!confirm('हटाना पक्का है?'))return;fetch(U+'/rest/v1/items?id=eq.'+id,{method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw 0;toast('हट गया');pull();}).catch(function(){toast('हट नहीं पाया। दोबारा Login करें');});}
+  function render(){draw();if(ADMIN&&SEC[tab]&&!q.value.trim()){var a=el('a','btn',tab==='home'?'➕ बैनर / फ़ोटो जोड़ें':'➕ नया जोड़ें');a.href='admin.html#tab='+SEC[tab];a.style.cssText='display:inline-block;margin-top:1rem;text-decoration:none';view.prepend(a);}}
+  function draw(){
     view.textContent='';
     document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.go===tab));});
     var s=q.value.trim().toLowerCase();
@@ -117,15 +126,15 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     }
     if(tab==='home'){
       var hero=el('div','hero'),img=el('img');img.onerror=function(){img.remove();};img.src='logo.jpg';img.alt='SD CLOSE लोगो';img.width=584;img.height=530;
-      hero.append(img,el('h1','ribbon','All in One Hub'),el('p','','Study · Shop · Learn · Grow'),el('p','tag',TAG));BANNERS.forEach(function(u){view.appendChild(pic(u));});view.appendChild(hero);
+      hero.append(img,el('h1','ribbon','All in One Hub'),el('p','','Study · Shop · Learn · Grow'),el('p','tag',TAG));BANNERS.forEach(function(b){view.appendChild(ctl(add({kids:[pic(b.url)]}),'banners',b.id));});view.appendChild(hero);
       view.appendChild(grid(TABS.slice(1).map(function(t){var b=btn('',function(){go(t[0]);},'card');b.append(el('h3','',t[1]),el('p','','खोलें →'));return b;})));
     }else if(tab==='library'){
-      head('Study Material');view.appendChild(MATERIAL.length?grid(MATERIAL.map(function(a){var l=el('a','','खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return add({kids:[el('h3','',a[0]),el('p','',a[1]),l]});})):el('p','muted','नोट्स, PDF और वीडियो जल्द जोड़े जाएँगे।'));
+      head('Study Material');view.appendChild(MATERIAL.length?grid(MATERIAL.map(function(a){var l=el('a','','खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return ctl(add({kids:[el('h3','',a[0]),el('p','',a[1]),l]}),'material',a[3]);})):el('p','muted','नोट्स, PDF और वीडियो जल्द जोड़े जाएँगे।'));
     }else if(tab==='quiz'){
       head('Quiz & Test');if(!QUIZ.length)view.appendChild(el('p','muted','प्रश्न जल्द जोड़े जाएँगे।'));
-      QUIZ.forEach(function(x){var out=el('span','tag','');view.appendChild(add({kids:[el('h3','',x.q),el('p','',x.meta)].concat(x.opts.map(function(o,j){return btn(o,function(){out.textContent=j===x.correct?'सही उत्तर!':'गलत, फिर कोशिश करें।';},'btn ghost');}),[out])}));});
+      QUIZ.forEach(function(x){var out=el('span','tag','');view.appendChild(add({kids:[el('h3','',x.q),el('p','',x.meta)].concat(x.opts.map(function(o,j){return btn(o,function(){out.textContent=j===x.correct?'सही उत्तर!':'गलत, फिर कोशिश करें।';},'btn ghost');}),[out])}));ctl(view.lastChild,'mcq',x.id);});
     }else if(tab==='teachers'){
-      head('हमारे शिक्षक');view.appendChild(grid(TEACHERS.map(function(a){return add({kids:[el('h3','',a[0]),el('p','',a[1])]});})));
+      head('हमारे शिक्षक');view.appendChild(grid(TEACHERS.map(function(a){return ctl(add({kids:[el('h3','',a[0]),el('p','',a[1])]}),'teachers',a[2]);})));
     }else if(tab==='shop'){
       head('शॉपिंग');view.appendChild(products.length?grid(products.map(product)):el('p','muted','अभी कोई प्रोडक्ट नहीं है।'));
     }else if(tab==='services'){
@@ -145,20 +154,22 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
   q.addEventListener('input',render);
   count();render();
-  var U='https://ydlvruxyozuetsophqga.supabase.co';
-  fetch(U+'/rest/v1/items?select=*&order=id',{headers:{apikey:'sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO'}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
+  var DEF=Object.assign({},INFO),LDEF=LINKS;
+  function pull(){return fetch(U+'/rest/v1/items?select=*&order=id',{headers:{apikey:K}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
     function of(s){return rows.filter(function(x){return x.section===s;});}
-    function card(x){return [x.title,x.details||'',true,x.url];}
-    if(of('classes').length)INFO.study=of('classes').map(card);
-    if(of('news').length)INFO.news=of('news').map(card);
-    TEACHERS=of('teachers').map(function(x){return [x.title,x.details||''];});
-    MATERIAL=of('material').filter(function(x){return /^https?:/.test(x.url||'');}).map(function(x){return [x.title,x.details||'',x.url];});
-    QUIZ=of('mcq').filter(function(x){return x.extra;}).map(function(x){return {q:x.title,meta:x.details||'',opts:x.extra.opts,correct:x.extra.correct};});
+    function card(x){return [x.title,x.details||'',true,x.url,x.id,x.section];}
+    [['study','classes'],['exams','exams'],['daily','daily'],['news','news'],['fun','fun']].forEach(function(m){INFO[m[0]]=of(m[1]).length?of(m[1]).map(card):DEF[m[0]];});
+    LINKS=of('services').length?of('services').map(function(x){return [x.title,x.details||'',/^https?:/.test(x.url||'')?x.url:'#',x.id];}):LDEF;
+    TEACHERS=of('teachers').map(function(x){return [x.title,x.details||'',x.id];});
+    MATERIAL=of('material').filter(function(x){return /^https?:/.test(x.url||'');}).map(function(x){return [x.title,x.details||'',x.url,x.id];});
+    QUIZ=of('mcq').filter(function(x){return x.extra;}).map(function(x){return {id:x.id,q:x.title,meta:x.details||'',opts:x.extra.opts,correct:x.extra.correct};});
     products=of('products').map(function(x){return {id:x.id,name:x.title,price:x.price||0,cat:x.details||'',img:x.url};});
-    BANNERS=of('banners').map(function(x){return x.url;}).filter(Boolean);
+    BANNERS=of('banners').filter(function(x){return x.url;});
     of('settings').forEach(function(x){if(x.title==='whatsapp')WHATSAPP=(x.details||'').replace(/\D/g,'');if(x.title==='tagline'&&x.details)TAG=x.details;});
     render();
-  }).catch(function(){toast('नई जानकारी लोड नहीं हो पाई');});
+  }).catch(function(){toast('नई जानकारी लोड नहीं हो पाई');});}
+  pull();
+  if(TOKEN)fetch(U+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok&&r.json();}).then(function(ok){if(ok===true){ADMIN=true;document.querySelector('a[href="admin.html"]').textContent='Admin';render();}});
 })();
 </script>
 </body>
