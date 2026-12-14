@@ -16,7 +16,7 @@ nav button{background:#071338;color:#fff}nav button.on{background:#ffc61a;color:
 <form id="login"><input id="email" type="email" placeholder="Admin ईमेल" autocomplete="username" required><input id="pass" type="password" placeholder="पासवर्ड" autocomplete="current-password" required><button>Login</button> <button id="forgot" type="button">पासवर्ड भूल गए?</button></form>
 <form id="reset" hidden><input id="newpass" type="password" minlength="8" placeholder="नया पासवर्ड (कम से कम 8 अक्षर)" autocomplete="new-password" required><button>नया पासवर्ड सेव करें</button></form>
 <p><a href="./" style="color:#ffc61a">← वेबसाइट पर वापस</a></p>
-<div id="app" hidden><button id="out" type="button">Logout</button><nav id="nav"></nav><h2 id="title"></h2><form id="form"></form><div id="list"></div></div>
+<div id="app" hidden><button id="out" type="button">Logout</button> <button id="pwbtn" type="button">पासवर्ड बदलें</button><form id="pw" hidden><input id="np" type="text" minlength="10" autocomplete="off" placeholder="नया पासवर्ड (कम से कम 10 अक्षर)" required><button id="gen" type="button">मज़बूत पासवर्ड बनाओ</button> <button>पासवर्ड सेव करें</button></form><nav id="nav"></nav><h2 id="title"></h2><form id="form"></form><div id="list"></div></div>
 <script>
 var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
 var S={
@@ -32,7 +32,7 @@ exams:['प्रतियोगी परीक्षा',[['title','परी�
 daily:['डेली नीड्स',[['title','नाम'],['details','जानकारी'],['url','लिंक']]],
 services:['ऑनलाइन सेवाएँ',[['title','सेवा'],['details','जानकारी'],['url','लिंक']]],
 fun:['More & Fun',[['title','शीर्षक'],['details','जानकारी'],['url','लिंक']]],
-settings:['वेबसाइट Settings',[['title','सेटिंग'],['details','मान']]]};
+settings:['वेबसाइट Settings',[['title','सेटिंग'],['details','मान'],['file','लोगो की फ़ोटो (सिर्फ़ लोगो के लिए)']]]};
 var token='',tab='classes',editing=null;
 function $(i){return document.getElementById(i);}
 function say(m){$('msg').textContent=m;}
@@ -72,7 +72,7 @@ function buildForm(row){
   S[tab][1].forEach(function(d){
     var k=d[0],i;
     if(k==='details'&&tab==='news'||k==='opts')i=document.createElement('textarea');
-    else if(k==='title'&&tab==='settings'){i=document.createElement('select');[['whatsapp','WhatsApp ऑर्डर नंबर (91 के साथ)'],['tagline','होमपेज की लाइन']].forEach(function(o){i.add(new Option(o[1],o[0]));});}
+    else if(k==='title'&&tab==='settings'){i=document.createElement('select');[['whatsapp','WhatsApp ऑर्डर नंबर (91 के साथ)'],['tagline','होमपेज की लाइन'],['brand','वेबसाइट का नाम'],['heading','होमपेज का बड़ा शीर्षक'],['words','शीर्षक के नीचे के शब्द'],['footer','सबसे नीचे की लाइन'],['logo','लोगो (नीचे फ़ोटो चुनें)']].forEach(function(o){i.add(new Option(o[1],o[0]));});}
     else{i=document.createElement('input');i.type=k==='file'?'file':(k==='price'||k==='correct')?'number':'text';
       if(k==='file')i.accept=tab==='material'?'.pdf,.doc,.docx,.ppt,.pptx,image/*':'image/*';}
     i.name=k;i.placeholder=d[1];i.setAttribute('aria-label',d[1]);
@@ -116,6 +116,9 @@ var hash=new URLSearchParams(location.hash.slice(1));
 if(hash.get('error_description'))say('लिंक काम नहीं कर रहा: '+hash.get('error_description'));
 if(hash.get('type')==='recovery'&&hash.get('access_token')){token=hash.get('access_token');history.replaceState(null,'',location.pathname);$('login').hidden=true;$('reset').hidden=false;}
 $('reset').onsubmit=function(e){e.preventDefault();api('/auth/v1/user','PUT',{password:$('newpass').value}).then(function(){$('newpass').value='';$('reset').hidden=true;logout();say('पासवर्ड बदल गया। अब Login करें');}).catch(fail);};
+$('pwbtn').onclick=function(){$('pw').hidden=!$('pw').hidden;};
+$('gen').onclick=function(){var c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#%';$('np').value=Array.from(crypto.getRandomValues(new Uint32Array(14)),function(n){return c[n%c.length];}).join('');};
+$('pw').onsubmit=function(e){e.preventDefault();if(!confirm('क्या आपने यह पासवर्ड कहीं सुरक्षित लिख लिया है?'))return;api('/auth/v1/user','PUT',{password:$('np').value}).then(function(){$('np').value='';$('pw').hidden=true;say('पासवर्ड बदल गया');}).catch(fail);};
 Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=S[k][0];b.onclick=function(){show(k);};$('nav').appendChild(b);});
 var saved='';try{saved=sessionStorage.getItem('sdc_token')||'';}catch(e){}
 if(saved&&$('reset').hidden){token=saved;enter().catch(function(){logout();});}
