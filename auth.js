@@ -55,7 +55,7 @@ function gate(){
   lang.textContent=document.documentElement.lang==='en'?'हिंदी':'English';
   try{lang.textContent=localStorage.getItem('sdc_lang')==='en'?'हिंदी':'English';}catch(e){}
   lang.onclick=function(){var b=document.getElementById('lang');if(b)b.click();};
-  box.append(lang,brand,title,msg,form,swap,forgot,note,admin);g.appendChild(box);
+  box.append(lang,brand,title,msg,form,swap,forgot,note);g.appendChild(box);
   mode(false);document.body.appendChild(g);
 }
 })();
