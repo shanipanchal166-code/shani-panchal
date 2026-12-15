@@ -60,8 +60,11 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   <p class="brand">SD CLOSE</p>
   <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
-  <p class="muted">वर्ज़न 8 · 15 दिसंबर</p>
+  <p class="muted">वर्ज़न 9 · 15 दिसंबर</p>
 </div></footer>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#00050e">
 <div id="toast" role="status" hidden></div>
 <script>
 (function(){
@@ -69,7 +72,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   var TAG,HEAD,WORDS,LOGO;
   function defaults(){TAG='Dream Big… Grow Bigger…';HEAD='All in One Hub';WORDS='Study · Shop · Learn · Grow';LOGO='logo.jpg';document.querySelectorAll('.brand').forEach(function(b){b.textContent='SD CLOSE';});document.getElementById('slogan').textContent='Smart Choice for a Better Tomorrow';}
   defaults();
-  var TABS=[['home','होम'],['study','कक्षाएँ'],['library','Study Material'],['quiz','Quiz & Test'],['teachers','Teachers'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['fun','More & Fun'],['cart','कार्ट']];
+  var TABS=[['home','होम'],['study','कक्षाएँ'],['library','Study Material'],['quiz','Quiz & Test'],['teachers','Teachers'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['videos','वीडियो'],['jobs','कमाई और काम'],['tools','टूल्स'],['fun','More & Fun'],['help','सहायता'],['cart','कार्ट']];
   var INFO={
     study:[['कक्षा 1–5','हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन'],['कक्षा 6–8','NCERT/RBSE नोट्स, महत्वपूर्ण प्रश्न'],['कक्षा 9–10','अध्यायवार नोट्स, मॉडल पेपर'],['कक्षा 11–12','विषयवार अध्ययन सामग्री']],
     exams:[['REET / CTET','सिलेबस, नोट्स, मॉक टेस्ट'],['UPSC / RPSC','करंट अफेयर्स और अध्ययन सामग्री'],['SSC / Railway','पिछले पेपर और अभ्यास'],['Police / Patwari','राजस्थान सामान्य ज्ञान और टेस्ट']],
@@ -78,7 +81,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     fun:[['मनोरंजन','मज़ेदार सामग्री'],['क्विज़ और पोल','खेलिए और सीखिए']]
   };
   var LINKS=[['राष्ट्रीय छात्रवृत्ति पोर्टल','छात्रवृत्ति की सरकारी जानकारी','https://scholarships.gov.in/'],['DigiLocker','डिजिटल दस्तावेज़','https://www.digilocker.gov.in/'],['DIKSHA','सरकारी शिक्षा सामग्री','https://diksha.gov.in/'],['Sarkari Result','भर्ती की जानकारी। निजी वेबसाइट है, सरकारी नहीं','https://www.sarkariresult.com/']];
-  var TEACHERS=[],BANNERS=[],PAID=[];
+  var TEACHERS=[],BANNERS=[],PAID=[],VIDEOS=[],JOBS=[];
   var MATERIAL=[]; /* ['शीर्षक','कक्षा · विषय','https://लिंक'] */
   var QUIZ=[]; /* {q:'प्रश्न',opts:['क','ख'],correct:0,meta:'कक्षा · विषय'} */
   var START=[{id:1,name:'नोटबुक सेट',price:120,cat:'Books',demo:1},{id:2,name:'स्कूल बैग',price:499,cat:'Shopping',demo:1},{id:3,name:'स्टेशनरी किट',price:199,cat:'Books',demo:1}];
@@ -109,10 +112,28 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
   }
   function buy(p){if(!WHATSAPP){toast('WhatsApp नंबर अभी नहीं जुड़ा है');return;}window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('नमस्ते, मुझे यह PDF खरीदनी है: '+p.title+' ('+money(p.price)+')'),'_blank');}
+  function field(ph,type){var i=el('input');i.type=type||'number';i.placeholder=ph;i.setAttribute('aria-label',ph);return i;}
+  function tool(title,inputs,fn){var f=el('form','form'),out=el('p','price');out.setAttribute('aria-live','polite');inputs.forEach(function(i){f.appendChild(i);});var b=el('button','btn','निकालें');f.append(b,out);f.onsubmit=function(e){e.preventDefault();var v=inputs.map(function(i){return i.value;});out.textContent=v.some(function(x){return x==='';})?'पूरी जानकारी भरें':fn(v);};return add({kids:[el('h3','',title),f]});}
+  function num(n){return isFinite(n)?String(Math.round(n*10000)/10000):'—';}
+  function calc(){var op=el('select');op.setAttribute('aria-label','+ − × ÷');[['+','जोड़ (+)'],['-','घटाव (−)'],['*','गुणा (×)'],['/','भाग (÷)']].forEach(function(o){op.add(new Option(o[1],o[0]));});return tool('कैलकुलेटर',[field('पहली संख्या'),op,field('दूसरी संख्या')],function(v){var a=+v[0],c=+v[2];return num(v[1]==='+'?a+c:v[1]==='-'?a-c:v[1]==='*'?a*c:a/c);});}
+  function percent(){return tool('प्रतिशत',[field('मिले अंक'),field('कुल अंक')],function(v){return +v[1]?num(Math.round(v[0]/v[1]*10000)/100)+'%':'—';});}
+  function days(){return tool('उम्र / दिनों का अंतर',[field('शुरू की तारीख़ (या जन्म तारीख़)','date'),field('आख़िरी तारीख़','date')],function(v){var a=new Date(v[0]),b=new Date(v[1]);if(b<a){var t=a;a=b;b=t;}var y=b.getUTCFullYear()-a.getUTCFullYear();if(b.getUTCMonth()<a.getUTCMonth()||(b.getUTCMonth()===a.getUTCMonth()&&b.getUTCDate()<a.getUTCDate()))y--;return Math.round((b-a)/864e5)+' दिन · '+y+' साल';});}
+  function box(t,texts){return add({kids:[el('h3','',t)].concat(texts.map(function(x){return el('p','',x);}))});}
+  function help(){
+    head('सहायता');
+    var contact=box('संपर्क और शिकायत',['गलत जानकारी या समस्या हो तो हमें बताएँ।']);
+    contact.appendChild(btn('WhatsApp पर संदेश भेजें',function(){if(!WHATSAPP){toast('WhatsApp नंबर अभी नहीं जुड़ा है');return;}window.open('https://wa.me/'+WHATSAPP,'_blank');}));
+    var faq=add({kids:[el('h3','','सवाल-जवाब')]});
+    [['PDF कहाँ मिलेगी?','Study Material टैब में।'],['ऑर्डर कैसे करें?','कार्ट में सामान जोड़कर WhatsApp पर ऑर्डर भेजें। भुगतान वेबसाइट पर नहीं होता।'],['क्या खाता बनाना ज़रूरी है?','नहीं। सब सार्वजनिक पेज बिना लॉगिन देखे जा सकते हैं।']].forEach(function(a){var d=el('details');d.append(el('summary','',a[0]),el('p','',a[1]));faq.appendChild(d);});
+    view.appendChild(grid([faq,contact,
+      box('निजता नीति (ड्राफ़्ट)',['आम विज़िटर से कोई खाता या निजी जानकारी नहीं माँगी जाती। कार्ट और भाषा आपके अपने ब्राउज़र में रहते हैं। साइट GitHub, Supabase और Google Fonts की सेवाएँ लेती है, जो तकनीकी लॉग रख सकती हैं। WhatsApp पर भेजा संदेश WhatsApp की नीति के अधीन है।']),
+      box('नियम (ड्राफ़्ट)',['यहाँ की जानकारी केवल सहायता के लिए है; परीक्षा, भर्ती और योजना की पुष्टि आधिकारिक स्रोत से करें। दूसरों की कॉपीराइट सामग्री बिना अनुमति साझा न करें। कीमत और उपलब्धता ऑर्डर के समय पक्की होती है।']),
+      box('आने वाली सुविधाएँ',['विद्यार्थी खाता, कम्युनिटी, Seller पैनल, ऑनलाइन भुगतान और Creative Studio अभी उपलब्ध नहीं हैं।'])]));
+  }
   function head(t){view.appendChild(el('h2','',t));}
   var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
   var ADMIN=false,TOKEN='';try{TOKEN=sessionStorage.getItem('sdc_token')||'';}catch(e){}
-  var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers'};
+  var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers',videos:'videos',jobs:'jobs'};
   function ctl(card,sec,id){if(!ADMIN||!id)return card;var r=el('div','row'),a=el('a','btn ghost','Edit');a.href='admin.html#tab='+sec+'&edit='+id;r.append(a,btn('Delete',function(){erase(id);},'btn ghost'));card.appendChild(r);return card;}
   function erase(id){if(!confirm('हटाना पक्का है?'))return;fetch(U+'/rest/v1/items?id=eq.'+id,{method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw 0;toast('हट गया');pull();}).catch(function(){toast('हट नहीं पाया। दोबारा Login करें');});}
   function render(){draw();if(ADMIN&&SEC[tab]&&!q.value.trim()){var w=el('div','row');w.style.cssText='justify-content:flex-start;margin-top:1rem';var put=function(s,t){var a=el('a','btn',t);a.href='admin.html#tab='+s;a.style.textDecoration='none';w.appendChild(a);};put(SEC[tab],tab==='library'?'📄 PDF / नोट्स जोड़ें':tab==='home'?'✏️ बैनर / फ़ोटो जोड़ें':'✏️ जोड़ें / एडिट करें');if(tab==='study')put('material','📄 PDF जोड़ें');if(tab==='library')put('paid','💎 Paid PDF जोड़ें');view.prepend(w);}}
@@ -143,7 +164,16 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     }else if(tab==='shop'){
       head('शॉपिंग');view.appendChild(products.length?grid(products.map(product)):el('p','muted','अभी कोई प्रोडक्ट नहीं है।'));
     }else if(tab==='services'){
-      head('ऑनलाइन सेवाएँ');view.appendChild(grid(LINKS.map(link)));
+      head('ऑनलाइन सेवाएँ');view.appendChild(el('p','muted','SD CLOSE कोई सरकारी वेबसाइट नहीं है। आवेदन से पहले आधिकारिक साइट पर जाँच करें।'));view.appendChild(grid(LINKS.map(link)));
+    }else if(tab==='videos'||tab==='jobs'){
+      var list=tab==='videos'?VIDEOS:JOBS,label=tab==='videos'?'वीडियो देखें ↗':'आवेदन / पूरी जानकारी ↗',sec=tab;
+      head(tab==='videos'?'वीडियो':'कमाई और काम');
+      if(tab==='jobs')view.appendChild(el('p','tag','नौकरी के नाम पर पैसे माँगने वालों से सावधान रहें। OTP, पासवर्ड या बैंक जानकारी किसी को न दें। कमाई की कोई गारंटी नहीं है।'));
+      view.appendChild(list.length?grid(list.map(function(x){return ctl(add({kids:[el('h3','',x.title),el('p','',x.details||''),safe(x.url,label)]}),sec,x.id);})):el('p','muted','अभी कोई जानकारी नहीं है।'));
+    }else if(tab==='tools'){
+      head('टूल्स');view.appendChild(grid([calc(),percent(),days()]));
+    }else if(tab==='help'){
+      help();
     }else if(tab==='cart'){
       head('मेरा कार्ट');
       if(!cart.length){view.appendChild(el('p','muted','आपका कार्ट खाली है। शॉपिंग से सामान जोड़ें।'));return;}
@@ -168,6 +198,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     TEACHERS=of('teachers').map(function(x){return [x.title,x.details||'',x.id];});
     MATERIAL=of('material').filter(function(x){return /^https?:/.test(x.url||'');}).map(function(x){return [x.title,x.details||'',x.url,x.id];});
     PAID=of('paid').map(function(x){return {id:x.id,title:x.title,details:x.details||'',price:x.price||0};});
+    VIDEOS=of('videos');JOBS=of('jobs');
     QUIZ=of('mcq').filter(function(x){return x.extra;}).map(function(x){return {id:x.id,q:x.title,meta:x.details||'',opts:x.extra.opts,correct:x.extra.correct};});
     products=of('products').map(function(x){return {id:x.id,name:x.title,price:x.price||0,cat:x.details||'',img:x.url};});
     BANNERS=of('banners').filter(function(x){return x.url;});
@@ -181,5 +212,6 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   if(TOKEN)fetch(U+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok&&r.json();}).then(function(ok){if(ok===true){ADMIN=true;document.querySelector('a[href="admin.html"]').textContent='Admin';render();}});
 })();
 </script>
+<script src="i18n.js?v=9"></script>
 </body>
 </html>
