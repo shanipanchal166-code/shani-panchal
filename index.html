@@ -49,7 +49,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
 <body>
 <header class="wrap top">
   <span class="brand">SD CLOSE</span>
-  <span><button class="btn ghost" type="button" id="reload" aria-label="पेज रीफ़्रेश करें">🔄</button> <a class="btn ghost" href="admin.html" style="text-decoration:none">Login</a> <button class="btn" type="button" data-go="cart">कार्ट <span id="count">0</span></button></span>
+  <span><button class="btn ghost" type="button" id="reload" aria-label="पेज रीफ़्रेश करें">🔄</button> <button class="btn ghost" type="button" id="logout" hidden>Logout</button> <a class="btn ghost" href="admin.html" id="adminlink" style="text-decoration:none" hidden>Admin</a> <button class="btn" type="button" data-go="cart">कार्ट <span id="count">0</span></button></span>
 </header>
 <nav aria-label="मेन्यू"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
@@ -60,7 +60,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   <p class="brand">SD CLOSE</p>
   <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
-  <p class="muted">वर्ज़न 9 · 15 दिसंबर</p>
+  <p class="muted">वर्ज़न 10 · 15 दिसंबर</p>
 </div></footer>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -124,15 +124,16 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     var contact=box('संपर्क और शिकायत',['गलत जानकारी या समस्या हो तो हमें बताएँ।']);
     contact.appendChild(btn('WhatsApp पर संदेश भेजें',function(){if(!WHATSAPP){toast('WhatsApp नंबर अभी नहीं जुड़ा है');return;}window.open('https://wa.me/'+WHATSAPP,'_blank');}));
     var faq=add({kids:[el('h3','','सवाल-जवाब')]});
-    [['PDF कहाँ मिलेगी?','Study Material टैब में।'],['ऑर्डर कैसे करें?','कार्ट में सामान जोड़कर WhatsApp पर ऑर्डर भेजें। भुगतान वेबसाइट पर नहीं होता।'],['क्या खाता बनाना ज़रूरी है?','नहीं। सब सार्वजनिक पेज बिना लॉगिन देखे जा सकते हैं।']].forEach(function(a){var d=el('details');d.append(el('summary','',a[0]),el('p','',a[1]));faq.appendChild(d);});
+    [['PDF कहाँ मिलेगी?','Study Material टैब में।'],['ऑर्डर कैसे करें?','कार्ट में सामान जोड़कर WhatsApp पर ऑर्डर भेजें। भुगतान वेबसाइट पर नहीं होता।'],['क्या खाता बनाना ज़रूरी है?','हाँ। अपने ईमेल से खाता बनाकर लॉगिन करें। खाता सिर्फ़ देखने के लिए है।']].forEach(function(a){var d=el('details');d.append(el('summary','',a[0]),el('p','',a[1]));faq.appendChild(d);});
     view.appendChild(grid([faq,contact,
-      box('निजता नीति (ड्राफ़्ट)',['आम विज़िटर से कोई खाता या निजी जानकारी नहीं माँगी जाती। कार्ट और भाषा आपके अपने ब्राउज़र में रहते हैं। साइट GitHub, Supabase और Google Fonts की सेवाएँ लेती है, जो तकनीकी लॉग रख सकती हैं। WhatsApp पर भेजा संदेश WhatsApp की नीति के अधीन है।']),
+      box('निजता नीति (ड्राफ़्ट)',['खाता बनाने पर आपका नाम, ईमेल और पासवर्ड (सुरक्षित रूप में) Supabase में रखा जाता है। खाता हटवाने के लिए हमसे संपर्क करें। लॉगिन, कार्ट और भाषा आपके ब्राउज़र में याद रहते हैं। साइट GitHub, Supabase और Google Fonts की सेवाएँ लेती है, जो तकनीकी लॉग रख सकती हैं। WhatsApp पर भेजा संदेश WhatsApp की नीति के अधीन है।']),
       box('नियम (ड्राफ़्ट)',['यहाँ की जानकारी केवल सहायता के लिए है; परीक्षा, भर्ती और योजना की पुष्टि आधिकारिक स्रोत से करें। दूसरों की कॉपीराइट सामग्री बिना अनुमति साझा न करें। कीमत और उपलब्धता ऑर्डर के समय पक्की होती है।']),
-      box('आने वाली सुविधाएँ',['विद्यार्थी खाता, कम्युनिटी, Seller पैनल, ऑनलाइन भुगतान और Creative Studio अभी उपलब्ध नहीं हैं।'])]));
+      box('आने वाली सुविधाएँ',['कम्युनिटी, Seller पैनल, ऑनलाइन भुगतान और Creative Studio अभी उपलब्ध नहीं हैं।'])]));
   }
   function head(t){view.appendChild(el('h2','',t));}
   var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
-  var ADMIN=false,TOKEN='';try{TOKEN=sessionStorage.getItem('sdc_token')||'';}catch(e){}
+  var ADMIN=false,TOKEN='';try{TOKEN=sessionStorage.getItem('sdc_token')||(JSON.parse(localStorage.getItem('sdc_user'))||{}).a||'';}catch(e){}
+  function hdr(){var h={apikey:K},t='';try{t=(JSON.parse(localStorage.getItem('sdc_user'))||{}).a||sessionStorage.getItem('sdc_token')||'';}catch(e){}if(t)h.Authorization='Bearer '+t;return h;}
   var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers',videos:'videos',jobs:'jobs'};
   function ctl(card,sec,id){if(!ADMIN||!id)return card;var r=el('div','row'),a=el('a','btn ghost','Edit');a.href='admin.html#tab='+sec+'&edit='+id;r.append(a,btn('Delete',function(){erase(id);},'btn ghost'));card.appendChild(r);return card;}
   function erase(id){if(!confirm('हटाना पक्का है?'))return;fetch(U+'/rest/v1/items?id=eq.'+id,{method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw 0;toast('हट गया');pull();}).catch(function(){toast('हट नहीं पाया। दोबारा Login करें');});}
@@ -190,7 +191,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   q.addEventListener('input',render);
   count();render();
   var DEF=Object.assign({},INFO),LDEF=LINKS;
-  function pull(){return fetch(U+'/rest/v1/items?select=*&order=id',{headers:{apikey:K}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
+  function pull(){return fetch(U+'/rest/v1/items?select=*&order=id',{headers:hdr()}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(rows){
     function of(s){return rows.filter(function(x){return x.section===s;});}
     function card(x){return [x.title,x.details||'',true,x.url,x.id,x.section];}
     [['study','classes'],['exams','exams'],['daily','daily'],['news','news'],['fun','fun']].forEach(function(m){INFO[m[0]]=of(m[1]).length?of(m[1]).map(card):DEF[m[0]];});
@@ -209,9 +210,10 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   pull();
   document.getElementById('reload').addEventListener('click',function(){location.replace(location.pathname+'?v='+Date.now());});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)pull();});
-  if(TOKEN)fetch(U+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok&&r.json();}).then(function(ok){if(ok===true){ADMIN=true;document.querySelector('a[href="admin.html"]').textContent='Admin';render();}});
+  if(TOKEN)fetch(U+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok&&r.json();}).then(function(ok){if(ok===true){ADMIN=true;try{sessionStorage.setItem('sdc_token',TOKEN);}catch(e){}document.getElementById('adminlink').hidden=false;document.getElementById('logout').hidden=false;render();}});
 })();
 </script>
-<script src="i18n.js?v=9"></script>
+<script src="auth.js?v=10"></script>
+<script src="i18n.js?v=10"></script>
 </body>
 </html>
