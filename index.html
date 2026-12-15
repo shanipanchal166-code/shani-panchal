@@ -60,7 +60,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   <p class="brand">SD CLOSE</p>
   <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
-  <p class="muted">वर्ज़न 10 · 15 दिसंबर</p>
+  <p class="muted">वर्ज़न 11 · 15 दिसंबर</p>
 </div></footer>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -213,7 +213,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   if(TOKEN)fetch(U+'/rest/v1/rpc/is_admin',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+TOKEN,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok&&r.json();}).then(function(ok){if(ok===true){ADMIN=true;try{sessionStorage.setItem('sdc_token',TOKEN);}catch(e){}document.getElementById('adminlink').hidden=false;document.getElementById('logout').hidden=false;render();}});
 })();
 </script>
-<script src="auth.js?v=10"></script>
-<script src="i18n.js?v=10"></script>
+<script src="auth.js?v=11"></script>
+<script src="i18n.js?v=11"></script>
 </body>
 </html>
