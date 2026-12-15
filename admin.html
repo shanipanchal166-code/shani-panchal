@@ -22,6 +22,7 @@ var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki
 var S={
 classes:['पढ़ाई और क्लास',[['title','कक्षा का नाम'],['details','विषय']]],
 material:['PDF और नोट्स',[['title','शीर्षक'],['details','कक्षा · विषय'],['url','लिंक (या नीचे फ़ाइल चुनें)'],['file','फ़ाइल']]],
+paid:['💎 Paid PDF',[['title','PDF का नाम'],['price','कीमत (₹)'],['details','कक्षा · विषय · क्या मिलेगा']]],
 mcq:['टेस्ट और MCQ',[['title','प्रश्न'],['details','कक्षा · विषय'],['opts','विकल्प, हर एक नई लाइन में'],['correct','सही विकल्प का नंबर']]],
 products:['Shopping Products',[['title','सामान का नाम'],['price','कीमत (₹)'],['details','श्रेणी'],['url','फ़ोटो लिंक'],['file','फ़ोटो']]],
 banners:['फोटो और बैनर',[['title','शीर्षक'],['url','फ़ोटो लिंक'],['file','फ़ोटो']]],
@@ -81,6 +82,7 @@ function buildForm(row){
     if(k!=='file'&&v!=null)i.value=v;
     f.appendChild(i);
   });
+  if(tab==='paid'){var n=document.createElement('p');n.textContent='PDF फ़ाइल यहाँ अपलोड न करें। पैसे मिलने के बाद उसे ख़रीदार को WhatsApp पर भेजें।';f.appendChild(n);}
   var b=document.createElement('button');b.textContent=editing?'बदलाव सेव करें':'जोड़ें (Add)';f.appendChild(b);
 }
 $('form').onsubmit=function(e){e.preventDefault();
