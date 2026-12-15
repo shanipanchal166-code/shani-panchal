@@ -60,7 +60,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   <p class="brand">SD CLOSE</p>
   <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
-  <p class="muted">वर्ज़न 7 · 14 दिसंबर</p>
+  <p class="muted">वर्ज़न 8 · 15 दिसंबर</p>
 </div></footer>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -78,7 +78,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     fun:[['मनोरंजन','मज़ेदार सामग्री'],['क्विज़ और पोल','खेलिए और सीखिए']]
   };
   var LINKS=[['राष्ट्रीय छात्रवृत्ति पोर्टल','छात्रवृत्ति की सरकारी जानकारी','https://scholarships.gov.in/'],['DigiLocker','डिजिटल दस्तावेज़','https://www.digilocker.gov.in/'],['DIKSHA','सरकारी शिक्षा सामग्री','https://diksha.gov.in/'],['Sarkari Result','भर्ती की जानकारी। निजी वेबसाइट है, सरकारी नहीं','https://www.sarkariresult.com/']];
-  var TEACHERS=[],BANNERS=[];
+  var TEACHERS=[],BANNERS=[],PAID=[];
   var MATERIAL=[]; /* ['शीर्षक','कक्षा · विषय','https://लिंक'] */
   var QUIZ=[]; /* {q:'प्रश्न',opts:['क','ख'],correct:0,meta:'कक्षा · विषय'} */
   var START=[{id:1,name:'नोटबुक सेट',price:120,cat:'Books',demo:1},{id:2,name:'स्कूल बैग',price:499,cat:'Shopping',demo:1},{id:3,name:'स्टेशनरी किट',price:199,cat:'Books',demo:1}];
@@ -108,13 +108,14 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     var msg='नमस्ते, मुझे ये सामान ऑर्डर करना है:\n'+cart.map(function(p){return p.name+' x '+p.qty+' = '+money(p.price*p.qty);}).join('\n')+'\nकुल '+money(total);
     window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
   }
+  function buy(p){if(!WHATSAPP){toast('WhatsApp नंबर अभी नहीं जुड़ा है');return;}window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('नमस्ते, मुझे यह PDF खरीदनी है: '+p.title+' ('+money(p.price)+')'),'_blank');}
   function head(t){view.appendChild(el('h2','',t));}
   var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
   var ADMIN=false,TOKEN='';try{TOKEN=sessionStorage.getItem('sdc_token')||'';}catch(e){}
   var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers'};
   function ctl(card,sec,id){if(!ADMIN||!id)return card;var r=el('div','row'),a=el('a','btn ghost','Edit');a.href='admin.html#tab='+sec+'&edit='+id;r.append(a,btn('Delete',function(){erase(id);},'btn ghost'));card.appendChild(r);return card;}
   function erase(id){if(!confirm('हटाना पक्का है?'))return;fetch(U+'/rest/v1/items?id=eq.'+id,{method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw 0;toast('हट गया');pull();}).catch(function(){toast('हट नहीं पाया। दोबारा Login करें');});}
-  function render(){draw();if(SEC[tab]&&!q.value.trim()){var w=el('div','row');w.style.cssText='justify-content:flex-start;margin-top:1rem';var put=function(s,t){var a=el('a','btn',t);a.href='admin.html#tab='+s;a.style.textDecoration='none';w.appendChild(a);};put(SEC[tab],tab==='library'?'📄 PDF / नोट्स जोड़ें':tab==='home'?'✏️ बैनर / फ़ोटो जोड़ें':'✏️ जोड़ें / एडिट करें');if(tab==='study')put('material','📄 PDF जोड़ें');if(!ADMIN)w.appendChild(el('span','muted','🔐 सिर्फ़ Admin'));view.prepend(w);}}
+  function render(){draw();if(ADMIN&&SEC[tab]&&!q.value.trim()){var w=el('div','row');w.style.cssText='justify-content:flex-start;margin-top:1rem';var put=function(s,t){var a=el('a','btn',t);a.href='admin.html#tab='+s;a.style.textDecoration='none';w.appendChild(a);};put(SEC[tab],tab==='library'?'📄 PDF / नोट्स जोड़ें':tab==='home'?'✏️ बैनर / फ़ोटो जोड़ें':'✏️ जोड़ें / एडिट करें');if(tab==='study')put('material','📄 PDF जोड़ें');if(tab==='library')put('paid','💎 Paid PDF जोड़ें');view.prepend(w);}}
   function draw(){
     view.textContent='';
     document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.go===tab));});
@@ -133,6 +134,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       view.appendChild(grid(TABS.slice(1).map(function(t){var b=btn('',function(){go(t[0]);},'card');b.append(el('h3','',t[1]),el('p','','खोलें →'));return b;})));
     }else if(tab==='library'){
       head('Study Material');view.appendChild(MATERIAL.length?grid(MATERIAL.map(function(a){var l=el('a','','खोलें ↗');l.href=a[2];l.target='_blank';l.rel='noopener';return ctl(add({kids:[el('h3','',a[0]),el('p','',a[1]),l]}),'material',a[3]);})):el('p','muted','नोट्स, PDF और वीडियो जल्द जोड़े जाएँगे।'));
+      if(PAID.length){head('💎 Paid PDF');view.appendChild(grid(PAID.map(function(p){return ctl(add({kids:[el('h3','',p.title),el('p','',p.details),el('span','price',money(p.price)),btn('WhatsApp पर खरीदें',function(){buy(p);})]}),'paid',p.id);})));}
     }else if(tab==='quiz'){
       head('Quiz & Test');if(!QUIZ.length)view.appendChild(el('p','muted','प्रश्न जल्द जोड़े जाएँगे।'));
       QUIZ.forEach(function(x){var out=el('span','tag','');view.appendChild(add({kids:[el('h3','',x.q),el('p','',x.meta)].concat(x.opts.map(function(o,j){return btn(o,function(){out.textContent=j===x.correct?'सही उत्तर!':'गलत, फिर कोशिश करें।';},'btn ghost');}),[out])}));ctl(view.lastChild,'mcq',x.id);});
@@ -165,6 +167,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
     LINKS=of('services').length?of('services').map(function(x){return [x.title,x.details||'',/^https?:/.test(x.url||'')?x.url:'#',x.id];}):LDEF;
     TEACHERS=of('teachers').map(function(x){return [x.title,x.details||'',x.id];});
     MATERIAL=of('material').filter(function(x){return /^https?:/.test(x.url||'');}).map(function(x){return [x.title,x.details||'',x.url,x.id];});
+    PAID=of('paid').map(function(x){return {id:x.id,title:x.title,details:x.details||'',price:x.price||0};});
     QUIZ=of('mcq').filter(function(x){return x.extra;}).map(function(x){return {id:x.id,q:x.title,meta:x.details||'',opts:x.extra.opts,correct:x.extra.correct};});
     products=of('products').map(function(x){return {id:x.id,name:x.title,price:x.price||0,cat:x.details||'',img:x.url};});
     BANNERS=of('banners').filter(function(x){return x.url;});
