@@ -52,7 +52,7 @@ $('login').onsubmit=function(e){e.preventDefault();say('जाँच हो र�
     token=d.access_token;return enter();}).catch(fail);};
 function keep(v){try{if(v)sessionStorage.setItem('sdc_token',v);else sessionStorage.removeItem('sdc_token');}catch(e){}}
 function enter(){return api('/rest/v1/rpc/is_admin','POST',{}).then(function(ok){
-  if(!ok){logout();say('यह खाता Admin नहीं है।');return;}
+  if(!ok){logout();say('यह Admin पैनल है, ग्राहक के लिए नहीं। वेबसाइट देखने के लिए नीचे "वेबसाइट पर वापस" दबाएँ।');return;}
   keep(token);$('pass').value='';$('login').hidden=true;$('app').hidden=false;say('');
   var want=hash.get('tab'),id=Number(hash.get('edit'));show(S[want]?want:tab);
   if(S[want]&&id)api('/rest/v1/items?select=*&id=eq.'+id).then(function(r){if(r[0]){editing=id;buildForm(r[0]);}}).catch(fail);
