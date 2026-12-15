@@ -35,7 +35,7 @@ function gate(){
   var forgot=el('p','पासवर्ड भूल गए? वेबसाइट के मालिक से संपर्क करें।');forgot.className='muted';
   var note=el('p','खाता बनाने पर आपका नाम और ईमेल सुरक्षित रखा जाता है, सिर्फ़ लॉगिन के लिए।');note.className='muted';
   var admin=el('a','Admin लॉगिन');admin.href='admin.html';admin.style.textAlign='center';
-  var fresh=false;
+  var fresh=false,show=el('button','👁 पासवर्ड दिखाएँ');show.type='button';show.className='btn ghost';show.onclick=function(){pass.type=pass.type==='password'?'text':'password';};
   function field(t,ph,auto){var i=el('input');i.type=t;i.placeholder=ph;i.setAttribute('aria-label',ph);i.autocomplete=auto;i.required=true;return i;}
   function mode(n){fresh=n;form.textContent='';msg.textContent='';
     title.textContent=n?'नया खाता बनाएँ':'लॉगिन करें';
@@ -44,18 +44,18 @@ function gate(){
     go.textContent=n?'खाता बनाएँ':'Login';form.appendChild(go);
     swap.textContent=n?'पहले से खाता है? लॉगिन करें':'नया खाता बनाएँ';note.hidden=!n;forgot.hidden=n;}
   swap.onclick=function(){mode(!fresh);};
-  form.onsubmit=function(e){e.preventDefault();go.disabled=true;msg.textContent='जाँच हो रही है…';
-    var body={email:mail.value.trim(),password:pass.value};if(fresh)body.data={name:name.value.trim()};
+  form.onsubmit=function(e){e.preventDefault();if(fresh&&!(/[A-Za-z]/.test(pass.value)&&/\d/.test(pass.value))){msg.textContent='पासवर्ड में कम से कम 8 अक्षर हों, जिनमें अक्षर और नंबर दोनों हों';return;}go.disabled=true;msg.textContent='जाँच हो रही है…';
+    var body={email:mail.value.trim().toLowerCase(),password:pass.value};if(fresh)body.data={name:name.value.trim()};
     call(fresh?'/auth/v1/signup':'/auth/v1/token?grant_type=password',body).then(function(d){
       if(!d.access_token){return call('/auth/v1/token?grant_type=password',{email:body.email,password:body.password}).then(function(t){write(t);location.reload();},function(){go.disabled=false;mode(false);msg.textContent='खाता बन गया। ईमेल में आए लिंक से पुष्टि करके लॉगिन करें।';});}
       try{write(d);}catch(x){go.disabled=false;msg.textContent='ब्राउज़र लॉगिन याद नहीं रख पा रहा। Chrome के सामान्य टैब में खोलें।';return;}
       location.reload();
     }).catch(function(x){go.disabled=false;var m=x.message;
-      msg.textContent=/Invalid login/i.test(m)?'ईमेल या पासवर्ड गलत है':/already registered/i.test(m)?'इस ईमेल से खाता पहले से है। लॉगिन करें':/rate limit|429|seconds/i.test(m)?'थोड़ी देर बाद कोशिश करें':'गड़बड़: '+m;});};
+      msg.textContent=/Invalid login/i.test(m)?'ईमेल या पासवर्ड गलत है':/already registered/i.test(m)?'इस ईमेल से खाता पहले से है। लॉगिन करें':/rate limit|429|seconds/i.test(m)?'थोड़ी देर बाद कोशिश करें':/password/i.test(m)?'पासवर्ड कमज़ोर है। लंबा रखें, अक्षर और नंबर मिलाएँ':/invalid/i.test(m)&&/email/i.test(m)?'ईमेल सही नहीं है। दोबारा जाँचें':'गड़बड़: '+m;});};
   lang.textContent=document.documentElement.lang==='en'?'हिंदी':'English';
   try{lang.textContent=localStorage.getItem('sdc_lang')==='en'?'हिंदी':'English';}catch(e){}
   lang.onclick=function(){var b=document.getElementById('lang');if(b)b.click();};
-  box.append(lang,brand,title,msg,form,swap,forgot,note);g.appendChild(box);
+  box.append(lang,brand,title,msg,form,show,swap,forgot,note);g.appendChild(box);
   mode(false);document.body.appendChild(g);
 }
 })();
