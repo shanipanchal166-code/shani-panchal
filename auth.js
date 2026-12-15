@@ -47,7 +47,7 @@ function gate(){
   form.onsubmit=function(e){e.preventDefault();go.disabled=true;msg.textContent='जाँच हो रही है…';
     var body={email:mail.value.trim(),password:pass.value};if(fresh)body.data={name:name.value.trim()};
     call(fresh?'/auth/v1/signup':'/auth/v1/token?grant_type=password',body).then(function(d){
-      if(!d.access_token){go.disabled=false;mode(false);msg.textContent='खाता बन गया। ईमेल में आए लिंक से पुष्टि करके लॉगिन करें।';return;}
+      if(!d.access_token){return call('/auth/v1/token?grant_type=password',{email:body.email,password:body.password}).then(function(t){write(t);location.reload();},function(){go.disabled=false;mode(false);msg.textContent='खाता बन गया। ईमेल में आए लिंक से पुष्टि करके लॉगिन करें।';});}
       try{write(d);}catch(x){go.disabled=false;msg.textContent='ब्राउज़र लॉगिन याद नहीं रख पा रहा। Chrome के सामान्य टैब में खोलें।';return;}
       location.reload();
     }).catch(function(x){go.disabled=false;var m=x.message;
