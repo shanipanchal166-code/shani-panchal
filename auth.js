@@ -15,6 +15,19 @@ function renew(reload){var s=read();if(!s)return;
   .catch(function(e){if(e.status>=400&&e.status<500&&e.status!==429){clear();location.reload();}});}
 function later(){var s=read();if(s)setTimeout(function(){renew(false);},Math.max(s.exp-Date.now()-120000,30000));}
 
+var hp=new URLSearchParams(location.hash.slice(1));
+if(hp.get('type')==='recovery'&&hp.get('access_token')){recover(hp.get('access_token'));return;}
+function recover(tok){
+  history.replaceState(null,'',location.pathname);
+  document.querySelectorAll('header,nav,main,footer').forEach(function(n){n.inert=true;});
+  var g=el('div');g.id='gate';g.style.cssText='position:fixed;inset:0;z-index:8;background:var(--bg,#00050e);overflow:auto;padding:24px 16px';
+  var box=el('div');box.style.cssText='max-width:24rem;margin:0 auto;display:grid;gap:.7rem';
+  var f=el('form');f.className='form';f.style.maxWidth='none';var p=el('input');p.type='password';p.placeholder='नया पासवर्ड (कम से कम 8 अक्षर)';p.minLength=8;p.required=true;p.autocomplete='new-password';
+  var b=el('button','पासवर्ड सेव करें');b.className='btn';var m=el('p');m.className='tag';m.setAttribute('role','status');f.append(p,b);
+  f.onsubmit=function(e){e.preventDefault();if(!(/[A-Za-z]/.test(p.value)&&/\d/.test(p.value))){m.textContent='पासवर्ड में अक्षर और नंबर दोनों हों';return;}b.disabled=true;
+    fetch(U+'/auth/v1/user',{method:'PUT',headers:{apikey:K,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({password:p.value})}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.msg||d.message||r.status);m.textContent='पासवर्ड बदल गया। अब लॉगिन करें';setTimeout(function(){location.reload();},1500);});}).catch(function(x){b.disabled=false;m.textContent='गड़बड़: '+x.message+'. लिंक पुराना हो सकता है, दोबारा भेजें।';});};
+  var h=el('h2','नया पासवर्ड बनाएँ');box.append(h,m,f);g.appendChild(box);document.body.appendChild(g);
+}
 var s=read(),staff='';try{staff=sessionStorage.getItem('sdc_token')||'';}catch(e){}
 if(s){if(out)out.hidden=false;if(s.exp<Date.now()+60000)renew(true);else later();return;}
 if(staff)return;
@@ -32,7 +45,7 @@ function gate(){
   var name=field('text','आपका नाम','name'),mail=field('email','ईमेल','username'),pass=field('password','पासवर्ड (कम से कम 8 अक्षर)','current-password');
   var go=el('button');go.className='btn';
   var swap=el('button');swap.type='button';swap.className='btn ghost';
-  var forgot=el('p','पासवर्ड भूल गए? वेबसाइट के मालिक से संपर्क करें।');forgot.className='muted';
+  var forgot=el('button','पासवर्ड भूल गए?');forgot.type='button';forgot.className='btn ghost';forgot.onclick=function(){var m=mail.value.trim().toLowerCase();if(!m){msg.textContent='पहले ऊपर अपना ईमेल लिखें';return;}msg.textContent='भेज रहे हैं…';call('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:m}).then(function(){msg.textContent='अगर यह ईमेल दर्ज है, तो पासवर्ड बदलने का लिंक भेज दिया गया है। Spam भी देखें।';},function(x){msg.textContent=/rate|seconds|429/i.test(x.message)?'थोड़ी देर बाद कोशिश करें':'गड़बड़: '+x.message;});};
   var note=el('p','खाता बनाने पर आपका नाम और ईमेल सुरक्षित रखा जाता है, सिर्फ़ लॉगिन के लिए।');note.className='muted';
   var admin=el('a','Admin लॉगिन');admin.href='admin.html';admin.style.textAlign='center';
   var fresh=false,show=el('button','👁 पासवर्ड दिखाएँ');show.type='button';show.className='btn ghost';show.onclick=function(){pass.type=pass.type==='password'?'text':'password';};
