@@ -115,6 +115,7 @@
     s1.appendChild(el('h3', '', cur ? 'इसके अंदर के स्तर' : 'कक्षाएँ, परीक्षाएँ और कोर्स'));
     if (!kids.length) s1.appendChild(el('p', 'hint', cur ? 'अभी कोई उप-स्तर नहीं है।' : 'अभी कुछ नहीं जोड़ा गया। नीचे से पहली कक्षा, परीक्षा या कोर्स जोड़ें।'));
     kids.forEach(function (k, i) { s1.appendChild(nodeRow(k, i, kids)); });
+    var wz = el('details'); wz.open = true; wz.appendChild(el('summary', '', cur ? '⚡ अध्याय बनाएँ (फ़ोल्डर अपने-आप बनेंगे)' : '⚡ नई कक्षा / परीक्षा विषयों के साथ बनाएँ')); wz.appendChild(cur ? chapForm(kids.length) : wizForm(kids.length)); s1.appendChild(wz);
     var d1 = el('details'); d1.appendChild(el('summary', '', '➕ नया ' + (cur ? 'उप-स्तर' : 'स्तर') + ' जोड़ें'));
     d1.appendChild(nodeForm(null, kids.length));
     s1.appendChild(d1);
@@ -185,6 +186,56 @@
       if (n) p = rest('cms_nodes?id=eq.' + n.id, 'PATCH', row);
       else { row.parent_id = cur; row.sort = ((count || 0) + 1) * 10; p = rest('cms_nodes', 'POST', row); }
       p.then(function () { say('सेव हो गया'); draw(); }).catch(function (x) { b.disabled = false; fail(x); });
+    };
+    return f;
+  }
+
+  var AUTO = ['वीडियो', 'पाठ', 'सारांश', 'महत्वपूर्ण प्रश्न', 'उत्तर', 'MCQ', 'रिक्त स्थान', 'सही-गलत', 'वर्कशीट', 'ऑनलाइन टेस्ट'];
+  function lines(v) { return v.split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function mk(parent, kind, names, status, start) {
+    return rest('cms_nodes', 'POST', names.map(function (nm, i) { return { parent_id: parent, kind: kind, title: nm, status: status, access: 'inherit', sort: ((start || 0) + i + 1) * 10 }; }), 'return=representation');
+  }
+  function chk(text, on) { var w = el('label', 'ck'), i = el('input'); i.type = 'checkbox'; i.checked = on; w.append(i, document.createTextNode(text)); return [w, i]; }
+
+  /* नई कक्षा / परीक्षा + उसके विषय, एक ही बार में */
+  function wizForm(count) {
+    var f = el('form', 'cmsf');
+    var kind = inp('kind', 'प्रकार', 'कक्षा'); kind.setAttribute('list', 'kinds');
+    var title = inp('title', 'जैसे: कक्षा 10, या RAS परीक्षा', ''); title.required = true;
+    var subs = area('subs', 'विषय, हर लाइन में एक (जैसे गणित, विज्ञान, हिंदी)', ''); subs.rows = 6;
+    var pub = chk('तुरंत विद्यार्थी को दिखाएँ (Publish)', true);
+    f.append(el('p', 'hint', 'नाम लिखिए और उसके विषय। कक्षा और सारे विषय अपने-आप बन जाएँगे। उसके बाद हर विषय खोलकर अध्याय जोड़ें। सब कुछ बाद में Edit या Delete हो सकता है।'),
+      fld('कक्षा / परीक्षा का नाम', title), fld('प्रकार', kind), fld('विषय', subs), pub[0]);
+    var b = el('button', '', 'कक्षा और विषय बनाएँ'); f.appendChild(b);
+    f.onsubmit = function (e) {
+      e.preventDefault(); if (!title.value.trim()) { say('नाम लिखें'); return; }
+      b.disabled = true; var st = pub[1].checked ? 'published' : 'draft';
+      mk(cur, kind.value.trim() || 'कक्षा', [title.value.trim()], st, count).then(function (r) {
+        var names = lines(subs.value); return names.length ? mk(r[0].id, 'विषय', names, st, 0) : null;
+      }).then(function () { say('बन गया'); draw(); }).catch(function (x) { b.disabled = false; fail(x); });
+    };
+    return f;
+  }
+
+  /* अध्याय (या कोई भी उप-स्तर) + हर अध्याय में अपने-आप फ़ोल्डर */
+  function chapForm(count) {
+    var f = el('form', 'cmsf');
+    var kind = inp('kind', 'प्रकार', 'अध्याय'); kind.setAttribute('list', 'kinds');
+    var names = area('names', 'हर लाइन में एक नाम (जैसे: अध्याय 1 - संख्या पद्धति)', ''); names.rows = 5;
+    var auto = chk('हर अध्याय के अंदर नीचे वाले फ़ोल्डर अपने-आप बनाएँ', true);
+    var fol = area('folders', 'फ़ोल्डर, हर लाइन में एक', AUTO.join('\n')); fol.rows = 8;
+    var pub = chk('तुरंत विद्यार्थी को दिखाएँ (Publish)', true);
+    auto[1].onchange = function () { fol.parentNode.hidden = !auto[1].checked; };
+    f.append(el('p', 'hint', 'अध्यायों के नाम लिखिए। हर अध्याय में वीडियो, पाठ, MCQ आदि फ़ोल्डर अपने-आप बनेंगे। फ़ोल्डरों के नाम बदल सकते हैं, घटा या बढ़ा सकते हैं।'),
+      fld('प्रकार', kind), fld('अध्यायों के नाम', names), auto[0], fld('फ़ोल्डरों के नाम', fol), pub[0]);
+    var b = el('button', '', 'अध्याय बनाएँ'); f.appendChild(b);
+    f.onsubmit = function (e) {
+      e.preventDefault(); var ns = lines(names.value); if (!ns.length) { say('कम से कम एक नाम लिखें'); return; }
+      b.disabled = true; var st = pub[1].checked ? 'published' : 'draft', fl = lines(fol.value);
+      mk(cur, kind.value.trim() || 'अध्याय', ns, st, count).then(function (r) {
+        if (!auto[1].checked || !fl.length) return null;
+        return Promise.all(r.map(function (n) { return mk(n.id, 'भाग', fl, st, 0); }));
+      }).then(function () { say('बन गया'); draw(); }).catch(function (x) { b.disabled = false; fail(x); });
     };
     return f;
   }
