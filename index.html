@@ -60,19 +60,20 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   <p class="brand">SD CLOSE</p>
   <p id="slogan">Smart Choice for a Better Tomorrow</p>
   <p class="muted">© 2026 SHANI PANCHAL</p>
-  <p class="muted">वर्ज़न 12 · 15 दिसंबर</p>
+  <p class="muted">वर्ज़न 13 · 16 दिसंबर</p>
 </div></footer>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <meta name="theme-color" content="#00050e">
 <div id="toast" role="status" hidden></div>
+<script src="learn.js?v=1"></script>
 <script>
 (function(){
   var WHATSAPP=''; /* देश कोड के साथ ऑर्डर वाला नंबर, जैसे 91XXXXXXXXXX */
   var TAG,HEAD,WORDS,LOGO;
   function defaults(){TAG='Dream Big… Grow Bigger…';HEAD='All in One Hub';WORDS='Study · Shop · Learn · Grow';LOGO='logo.jpg';document.querySelectorAll('.brand').forEach(function(b){b.textContent='SD CLOSE';});document.getElementById('slogan').textContent='Smart Choice for a Better Tomorrow';}
   defaults();
-  var TABS=[['home','होम'],['study','कक्षाएँ'],['library','Study Material'],['quiz','Quiz & Test'],['teachers','Teachers'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['videos','वीडियो'],['jobs','कमाई और काम'],['tools','टूल्स'],['fun','More & Fun'],['help','सहायता'],['cart','कार्ट']];
+  var TABS=[['home','होम'],['learn','📚 सीखें'],['study','कक्षाएँ'],['library','Study Material'],['quiz','Quiz & Test'],['teachers','Teachers'],['exams','प्रतियोगी परीक्षा'],['shop','शॉपिंग'],['daily','डेली नीड्स'],['services','ऑनलाइन सेवाएँ'],['news','न्यूज़'],['videos','वीडियो'],['jobs','कमाई और काम'],['tools','टूल्स'],['fun','More & Fun'],['help','सहायता'],['cart','कार्ट']];
   var INFO={
     study:[['कक्षा 1–5','हिंदी, अंग्रेज़ी, गणित, पर्यावरण अध्ययन'],['कक्षा 6–8','NCERT/RBSE नोट्स, महत्वपूर्ण प्रश्न'],['कक्षा 9–10','अध्यायवार नोट्स, मॉडल पेपर'],['कक्षा 11–12','विषयवार अध्ययन सामग्री']],
     exams:[['REET / CTET','सिलेबस, नोट्स, मॉक टेस्ट'],['UPSC / RPSC','करंट अफेयर्स और अध्ययन सामग्री'],['SSC / Railway','पिछले पेपर और अभ्यास'],['Police / Patwari','राजस्थान सामान्य ज्ञान और टेस्ट']],
@@ -87,7 +88,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   var START=[{id:1,name:'नोटबुक सेट',price:120,cat:'Books',demo:1},{id:2,name:'स्कूल बैग',price:499,cat:'Shopping',demo:1},{id:3,name:'स्टेशनरी किट',price:199,cat:'Books',demo:1}];
   function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:d;}catch(e){return d;}}
   function save(){try{localStorage.setItem('sdc_products',JSON.stringify(products));localStorage.setItem('sdc_cart',JSON.stringify(cart));}catch(e){}}
-  var products=[],cart=load('sdc_cart',[]),tab='home';
+  var products=[],cart=load('sdc_cart',[]),tab=/[?&]learn=/.test(location.search)?'learn':'home';
   var view=document.getElementById('view'),q=document.getElementById('q'),timer;
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
   function add(p){var c=el(p.tag||'div',p.cls||'card');(p.kids||[]).forEach(function(k){c.appendChild(k);});return c;}
@@ -134,6 +135,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
   var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
   var ADMIN=false,TOKEN='';try{TOKEN=sessionStorage.getItem('sdc_token')||(JSON.parse(localStorage.getItem('sdc_user'))||{}).a||'';}catch(e){}
   function hdr(){var h={apikey:K},t='';try{t=(JSON.parse(localStorage.getItem('sdc_user'))||{}).a||sessionStorage.getItem('sdc_token')||'';}catch(e){}if(t)h.Authorization='Bearer '+t;return h;}
+  var SDC={el:el,btn:btn,head:head,grid:grid,add:add,money:money,toast:toast,hdr:hdr,U:U,isAdmin:function(){return ADMIN;},whatsapp:function(){return WHATSAPP;}};
   var SEC={home:'banners',study:'classes',exams:'exams',library:'material',quiz:'mcq',shop:'products',daily:'daily',services:'services',news:'news',fun:'fun',teachers:'teachers',videos:'videos',jobs:'jobs'};
   function ctl(card,sec,id){if(!ADMIN||!id)return card;var r=el('div','row'),a=el('a','btn ghost','Edit');a.href='admin.html#tab='+sec+'&edit='+id;r.append(a,btn('Delete',function(){erase(id);},'btn ghost'));card.appendChild(r);return card;}
   function erase(id){if(!confirm('हटाना पक्का है?'))return;fetch(U+'/rest/v1/items?id=eq.'+id,{method:'DELETE',headers:{apikey:K,Authorization:'Bearer '+TOKEN}}).then(function(r){if(!r.ok)throw 0;toast('हट गया');pull();}).catch(function(){toast('हट नहीं पाया। दोबारा Login करें');});}
@@ -171,6 +173,7 @@ footer{margin-top:3rem;border-top:3px solid var(--gold);text-align:center;paddin
       head(tab==='videos'?'वीडियो':'कमाई और काम');
       if(tab==='jobs')view.appendChild(el('p','tag','नौकरी के नाम पर पैसे माँगने वालों से सावधान रहें। OTP, पासवर्ड या बैंक जानकारी किसी को न दें। कमाई की कोई गारंटी नहीं है।'));
       view.appendChild(list.length?grid(list.map(function(x){return ctl(add({kids:[el('h3','',x.title),el('p','',x.details||''),safe(x.url,label)]}),sec,x.id);})):el('p','muted','अभी कोई जानकारी नहीं है।'));
+    }else if(tab==='learn'){ if(window.SDLearn)SDLearn.mount(view,SDC);else view.appendChild(el('p','muted','जल्द आ रहा है')); 
     }else if(tab==='tools'){
       head('टूल्स');view.appendChild(grid([calc(),percent(),days()]));
     }else if(tab==='help'){
