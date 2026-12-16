@@ -124,4 +124,5 @@ $('pw').onsubmit=function(e){e.preventDefault();if(!confirm('क्या आप
 Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.t=k;b.textContent=S[k][0];b.onclick=function(){show(k);};$('nav').appendChild(b);});
 var saved='';try{saved=sessionStorage.getItem('sdc_token')||'';}catch(e){}
 if(saved&&$('reset').hidden){token=saved;enter().catch(function(){logout();});}
-</script><script src="admin-extra.js?v=9"></script><script src="i18n.js?v=10"></script></body></html>
+</script><script src="admin-extra.js?v=9"></script>
+<script src="cms-admin.js?v=1"></script><script src="i18n.js?v=10"></script></body></html>
