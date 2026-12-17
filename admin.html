@@ -32,7 +32,8 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{c
 <body>
 <header><div><h1>SD CLOSE Admin</h1><button id="out" class="ghost" hidden>Logout</button></div></header>
 <main id="app"></main>
-<script src="sd.js?v=1"></script>
+<script src="sd.js?v=2"></script>
+<script src="profile.js?v=1"></script>
 <script>
 (function(){
 var app=document.getElementById('app'),out=document.getElementById('out'),store=SD.store('sdclose_admin_session');
@@ -44,21 +45,11 @@ function dash(tok){
   app.append(Object.assign(SD.el('p','msg','लोड हो रहा है…')));
   SD.profileOf(tok).then(function(x){
     if(!x.p||x.p.role!=='admin'){logout('यह खाता Admin नहीं है।');return;}
-    app.textContent='';app.append(SD.profileCard(x));list(tok);
+    app.textContent='';app.append(SD.profileCard(x,tok,function(){dash(tok);}));SD.adminList(app,tok,x.u.id);
   }).catch(function(x){
     if(x.status===401||/JWT/i.test(x.message)){SD.refresh(store).then(dash).catch(function(){logout();});return;}
     app.textContent='';app.append(SD.el('p','msg bad',SD.msgFor(x)));
   });
-}
-function list(tok){
-  var c=SD.el('div','card');c.append(SD.el('h2','','सभी खाते'),SD.el('p','msg','लोड हो रहा है…'));app.append(c);
-  SD.api('/rest/v1/profiles?select=full_name,email,role,created_at&order=created_at.desc',{},tok).then(function(rows){
-    c.textContent='';c.append(SD.el('h2','','सभी खाते · '+rows.length));
-    var w=SD.el('div','wrap'),t=SD.el('table'),hd=SD.el('tr');
-    ['नाम','ईमेल','भूमिका','बना'].forEach(function(h){hd.append(SD.el('th','',h));});t.append(hd);
-    rows.forEach(function(r){var tr=SD.el('tr');tr.append(SD.el('td','',r.full_name||'—'),SD.el('td','',r.email),SD.el('td','',r.role),SD.el('td','',new Date(r.created_at).toLocaleDateString('hi-IN')));t.append(tr);});
-    w.append(t);c.append(w);
-  }).catch(function(x){c.append(SD.el('p','msg bad',SD.msgFor(x)));});
 }
 var s=store.get();if(s&&s.a)dash(s.a);else authStart();
 })();
