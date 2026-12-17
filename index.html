@@ -31,7 +31,8 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{c
 <body>
 <header><div><h1>SD CLOSE</h1><button id="out" class="ghost" hidden>Logout</button></div></header>
 <main id="app"></main>
-<script src="sd.js?v=1"></script>
+<script src="sd.js?v=2"></script>
+<script src="profile.js?v=1"></script>
 <script>
 (function(){
 var app=document.getElementById('app'),out=document.getElementById('out'),store=SD.store('sdclose_session');
@@ -45,7 +46,7 @@ out.onclick=logout;
 function dash(tok){
   out.hidden=false;app.textContent='';
   var c=SD.el('div','card');c.append(SD.el('h2','','मेरी Profile'),SD.el('p','msg','लोड हो रहा है…'));app.append(c);
-  SD.profileOf(tok).then(function(x){app.textContent='';app.append(SD.profileCard(x));}).catch(function(x){
+  SD.profileOf(tok).then(function(x){app.textContent='';app.append(SD.profileCard(x,tok,function(){dash(tok);}));}).catch(function(x){
     if(x.status===401||/JWT/i.test(x.message)){SD.refresh(store).then(dash).catch(logout);return;}
     c.textContent='';c.append(SD.el('h2','','मेरी Profile'),SD.el('p','msg bad',/profiles/.test(x.message)&&/exist|schema/.test(x.message)?'पहले Supabase में Part 1 का SQL चलाएँ (profiles टेबल नहीं मिली)।':SD.msgFor(x)));
   });
