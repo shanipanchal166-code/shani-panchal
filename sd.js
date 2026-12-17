@@ -14,7 +14,7 @@ SD.store=function(key){return {
 };};
 SD.api=function(path,opt,tok){
   opt=opt||{};var h={apikey:K,'Content-Type':'application/json'};
-  if(tok)h.Authorization='Bearer '+tok;
+  if(tok)h.Authorization='Bearer '+tok;if(opt.prefer)h.Prefer=opt.prefer;
   return fetch(U+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
     return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null;}catch(e){}
       if(!r.ok){var m=(d&&(d.msg||d.message||d.error_description||d.error))||('गड़बड़ '+r.status);var er=new Error(m);er.status=r.status;throw er;}
