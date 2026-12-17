@@ -1,4 +1,127 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SD CLOSE</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#0b1220;color:#fff;text-align:center}h1{margin:0 0 .4rem}p{margin:0;color:#aab6da}</style></head>
-<body><div><h1>SD CLOSE</h1><p>नई वेबसाइट तैयार हो रही है</p></div></body></html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SD CLOSE</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--mut:#5b6475;--brand:#263b80;--line:#dfe4ef;--bad:#b3261e;--ok:#1b6e3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari","Nirmala UI",Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#172554,#344bb0);color:#fff;padding:18px 16px}
+header div{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:1.3rem}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h2{margin:0 0 10px;color:var(--brand);font-size:1.15rem}
+label{display:block;margin:.7rem 0 .2rem;color:var(--mut);font-size:.9rem}
+input{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+button{padding:.7rem 1.1rem;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:1rem;cursor:pointer;margin-top:.9rem}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+header button{margin:0;padding:.45rem .8rem;font-size:.9rem}
+.msg{margin-top:.8rem;font-size:.95rem}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.tabs{display:flex;gap:8px}.tabs button{margin-top:0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:1px 10px;border-radius:20px;background:#eaf0ff;color:var(--brand);font-size:.85rem}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div><h1>SD CLOSE</h1><button id="out" class="ghost" hidden>Logout</button></div></header>
+<main id="app"></main>
+<script>
+(function(){
+var U='https://ydlvruxyozuetsophqga.supabase.co',K='sb_publishable_uUPzZ9h3p5Jki-FRVcJDrw_9S1UKkiO';
+var app=document.getElementById('app'),out=document.getElementById('out');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function lsGet(){try{return JSON.parse(localStorage.getItem('sdclose_session')||'null');}catch(e){return null;}}
+function lsSet(s){try{if(s)localStorage.setItem('sdclose_session',JSON.stringify(s));else localStorage.removeItem('sdclose_session');}catch(e){}}
+function api(path,opt,tok){
+  opt=opt||{};var h={apikey:K,'Content-Type':'application/json'};
+  if(tok)h.Authorization='Bearer '+tok;
+  return fetch(U+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined}).then(function(r){
+    return r.text().then(function(t){var d=null;try{d=t?JSON.parse(t):null;}catch(e){}
+      if(!r.ok){var m=d&&(d.msg||d.message||d.error_description||d.error)||('गड़बड़ '+r.status);var er=new Error(m);er.status=r.status;throw er;}
+      return d;});
+  });
+}
+function strong(p){return p.length>=8&&/[A-Z]/.test(p)&&/[a-z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p);}
+function say(box,t,cls){box.textContent=t;box.className='msg '+(cls||'');}
+
+function authView(){
+  out.hidden=true;app.textContent='';
+  var card=el('div','card'),mode='login';
+  var tabs=el('div','tabs'),bl=el('button','','Login'),bs=el('button','ghost','नया खाता बनाएँ');
+  tabs.append(bl,bs);
+  var form=el('form'),nm=el('input'),em=el('input'),pw=el('input'),go=el('button','','Login'),box=el('div','msg');
+  nm.placeholder='पूरा नाम';nm.autocomplete='name';
+  em.type='email';em.placeholder='ईमेल';em.required=true;em.autocomplete='email';
+  pw.type='password';pw.placeholder='पासवर्ड';pw.required=true;
+  var wn=el('div');wn.append(el('label','','पूरा नाम'),nm);
+  var we=el('div');we.append(el('label','','ईमेल'),em);
+  var wp=el('div');wp.append(el('label','','पासवर्ड'),pw);
+  var hint=el('p','msg','पासवर्ड कम से कम 8 अक्षर: बड़ा अक्षर, छोटा अक्षर, अंक और विशेष चिह्न (जैसे @ # !)।');
+  form.append(wn,we,wp,hint,go,box);
+  function set(m){mode=m;wn.hidden=hint.hidden=m!=='signup';go.textContent=m==='signup'?'खाता बनाएँ':'Login';
+    bl.className=m==='login'?'':'ghost';bs.className=m==='signup'?'':'ghost';pw.autocomplete=m==='signup'?'new-password':'current-password';say(box,'');}
+  bl.onclick=function(){set('login');};bs.onclick=function(){set('signup');};
+  form.onsubmit=function(e){
+    e.preventDefault();
+    if(mode==='signup'&&!strong(pw.value)){say(box,'पासवर्ड नियम पूरे नहीं हैं।','bad');return;}
+    go.disabled=true;say(box,'कृपया रुकें…');
+    var p=mode==='signup'
+      ?api('/auth/v1/signup',{method:'POST',body:{email:em.value.trim(),password:pw.value,data:{full_name:nm.value.trim()}}})
+      :api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:em.value.trim(),password:pw.value}});
+    p.then(function(d){
+      if(d&&d.access_token){lsSet({a:d.access_token,r:d.refresh_token});start();}
+      else{go.disabled=false;set('login');say(box,'खाता बन गया। अब Login करें।','ok');}
+    }).catch(function(x){go.disabled=false;
+      var m=x.message;if(/Invalid login/i.test(m))m='ईमेल या पासवर्ड गलत है।';if(/already/i.test(m))m='यह ईमेल पहले से पंजीकृत है।';
+      say(box,m,'bad');});
+  };
+  card.append(tabs,form);app.append(card);set('login');
+}
+
+function logout(){lsSet(null);authView();}
+out.onclick=logout;
+
+function dash(tok){
+  out.hidden=false;app.textContent='';
+  var c=el('div','card');c.append(el('h2','','मेरी Profile'),el('p','msg','लोड हो रहा है…'));app.append(c);
+  api('/auth/v1/user',{},tok).then(function(u){
+    return api('/rest/v1/profiles?select=*&id=eq.'+u.id,{},tok).then(function(rows){return {u:u,p:rows[0]};});
+  }).then(function(x){
+    c.textContent='';c.append(el('h2','','मेरी Profile'));
+    if(!x.p){c.append(el('p','msg bad','आपकी Profile अभी नहीं बनी है। यह खाता Database सेटअप से पहले बना था।'));
+      var d0=el('dl');d0.append(el('dt','','ईमेल'),el('dd','',x.u.email));c.append(d0);return;}
+    var d=el('dl'),role=el('span','pill',x.p.role==='admin'?'Admin':'Student');
+    var r=el('dd');r.append(role);
+    d.append(el('dt','','नाम'),el('dd','',x.p.full_name||'—'),el('dt','','ईमेल'),el('dd','',x.p.email),el('dt','','भूमिका'),r,
+      el('dt','','खाता बना'),el('dd','',new Date(x.p.created_at).toLocaleString('hi-IN')));
+    c.append(d);
+    if(x.p.role==='admin')adminList(tok);
+  }).catch(function(x){
+    if(x.status===401||/JWT/i.test(x.message)){refresh();return;}
+    c.textContent='';c.append(el('h2','','मेरी Profile'),el('p','msg bad',/profiles/.test(x.message)&&/exist|schema/.test(x.message)?'पहले Supabase में Part 1 का SQL चलाएँ (profiles टेबल नहीं मिली)।':x.message));
+  });
+}
+function adminList(tok){
+  var c=el('div','card');c.append(el('h2','','सभी खाते (सिर्फ़ Admin को दिखता है)'),el('p','msg','लोड हो रहा है…'));app.append(c);
+  api('/rest/v1/profiles?select=full_name,email,role,created_at&order=created_at.desc',{},tok).then(function(rows){
+    c.textContent='';c.append(el('h2','','सभी खाते (सिर्फ़ Admin को दिखता है) · '+rows.length));
+    var w=el('div','wrap'),t=el('table'),hd=el('tr');
+    ['नाम','ईमेल','भूमिका','बना'].forEach(function(h){hd.append(el('th','',h));});t.append(hd);
+    rows.forEach(function(r){var tr=el('tr');tr.append(el('td','',r.full_name||'—'),el('td','',r.email),el('td','',r.role),el('td','',new Date(r.created_at).toLocaleDateString('hi-IN')));t.append(tr);});
+    w.append(t);c.append(w);
+  }).catch(function(x){c.append(el('p','msg bad',x.message));});
+}
+function refresh(){
+  var s=lsGet();if(!s||!s.r){logout();return;}
+  api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.r}}).then(function(d){lsSet({a:d.access_token,r:d.refresh_token});dash(d.access_token);}).catch(logout);
+}
+function start(){var s=lsGet();if(s&&s.a)dash(s.a);else authView();}
+start();
+})();
+</script>
+</body>
+</html>
