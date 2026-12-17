@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SD CLOSE Admin</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--mut:#5b6475;--brand:#263b80;--line:#dfe4ef;--bad:#b3261e;--ok:#1b6e3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari","Nirmala UI",Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#172554,#344bb0);color:#fff;padding:18px 16px}
+header div{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:1.3rem}
+main{max-width:760px;margin:auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h2{margin:0 0 10px;color:var(--brand);font-size:1.15rem}
+label{display:block;margin:.7rem 0 .2rem;color:var(--mut);font-size:.9rem}
+input{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+button{padding:.7rem 1.1rem;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:1rem;cursor:pointer;margin-top:.9rem}
+button:disabled{opacity:.6}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+button.link{background:none;color:var(--brand);padding:.2rem 0;margin-top:.6rem;text-decoration:underline;font-size:.95rem;display:block}
+header button{margin:0;padding:.45rem .8rem;font-size:.9rem}
+.msg{margin-top:.8rem;font-size:.95rem}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.tabs{display:flex;gap:8px}.tabs button{margin-top:0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:1px 10px;border-radius:20px;background:#eaf0ff;color:var(--brand);font-size:.85rem}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div><h1>SD CLOSE Admin</h1><button id="out" class="ghost" hidden>Logout</button></div></header>
+<main id="app"></main>
+<script src="sd.js?v=1"></script>
+<script>
+(function(){
+var app=document.getElementById('app'),out=document.getElementById('out'),store=SD.store('sdclose_admin_session');
+function authStart(msg){out.hidden=true;SD.authView(app,{store:store,signup:false,title:'Admin Login',onDone:dash},msg);}
+function logout(msg){store.set(null);authStart(typeof msg==='string'?msg:undefined);}
+out.onclick=function(){logout();};
+function dash(tok){
+  out.hidden=false;app.textContent='';
+  app.append(Object.assign(SD.el('p','msg','लोड हो रहा है…')));
+  SD.profileOf(tok).then(function(x){
+    if(!x.p||x.p.role!=='admin'){logout('यह खाता Admin नहीं है।');return;}
+    app.textContent='';app.append(SD.profileCard(x));list(tok);
+  }).catch(function(x){
+    if(x.status===401||/JWT/i.test(x.message)){SD.refresh(store).then(dash).catch(function(){logout();});return;}
+    app.textContent='';app.append(SD.el('p','msg bad',SD.msgFor(x)));
+  });
+}
+function list(tok){
+  var c=SD.el('div','card');c.append(SD.el('h2','','सभी खाते'),SD.el('p','msg','लोड हो रहा है…'));app.append(c);
+  SD.api('/rest/v1/profiles?select=full_name,email,role,created_at&order=created_at.desc',{},tok).then(function(rows){
+    c.textContent='';c.append(SD.el('h2','','सभी खाते · '+rows.length));
+    var w=SD.el('div','wrap'),t=SD.el('table'),hd=SD.el('tr');
+    ['नाम','ईमेल','भूमिका','बना'].forEach(function(h){hd.append(SD.el('th','',h));});t.append(hd);
+    rows.forEach(function(r){var tr=SD.el('tr');tr.append(SD.el('td','',r.full_name||'—'),SD.el('td','',r.email),SD.el('td','',r.role),SD.el('td','',new Date(r.created_at).toLocaleDateString('hi-IN')));t.append(tr);});
+    w.append(t);c.append(w);
+  }).catch(function(x){c.append(SD.el('p','msg bad',SD.msgFor(x)));});
+}
+var s=store.get();if(s&&s.a)dash(s.a);else authStart();
+})();
+</script>
+</body>
+</html>
