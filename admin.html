@@ -34,6 +34,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{c
 <main id="app"></main>
 <script src="sd.js?v=2"></script>
 <script src="profile.js?v=1"></script>
+<script src="catalog.js?v=1"></script>
 <script>
 (function(){
 var app=document.getElementById('app'),out=document.getElementById('out'),store=SD.store('sdclose_admin_session');
@@ -45,7 +46,7 @@ function dash(tok){
   app.append(Object.assign(SD.el('p','msg','लोड हो रहा है…')));
   SD.profileOf(tok).then(function(x){
     if(!x.p||x.p.role!=='admin'){logout('यह खाता Admin नहीं है।');return;}
-    app.textContent='';app.append(SD.profileCard(x,tok,function(){dash(tok);}));SD.adminList(app,tok,x.u.id);
+    app.textContent='';app.append(SD.profileCard(x,tok,function(){dash(tok);}));SD.adminList(app,tok,x.u.id);SD.catalogAdmin(app,tok);
   }).catch(function(x){
     if(x.status===401||/JWT/i.test(x.message)){SD.refresh(store).then(dash).catch(function(){logout();});return;}
     app.textContent='';app.append(SD.el('p','msg bad',SD.msgFor(x)));
